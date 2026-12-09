@@ -22,3 +22,4 @@ export const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--f
 export const homeFonts = [nunito, nunitoSans, bricolage, caveat, instrumentSerif, inter, jetbrainsMono].map((f) => f.variable).join(" ");
 export const codevedaFonts = [bricolage, caveat, jetbrainsMono].map((f) => f.variable).join(" ");
 export const foreverdaysFonts = [bricolage, instrumentSerif, inter].map((f) => f.variable).join(" ");
+export const presentlyFonts = [nunito, nunitoSans].map((f) => f.variable).join(" ");

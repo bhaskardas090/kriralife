@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from "react";
 
-// Collapses a header's links into a dropdown at ≤900px (see .kl-nav in globals.css).
+// Collapses a header's links into a dropdown at ≤1000px (see .kl-nav in globals.css).
 // Links stay server-rendered — they're passed in as children — so this only adds the toggle.
 // The CTA sits in the bar on most phones and moves into the panel on very narrow screens.
 
@@ -14,7 +14,7 @@ export type NavTheme = {
   panelBg: string;
 };
 
-const DESKTOP_QUERY = "(min-width: 901px)";
+const DESKTOP_QUERY = "(min-width: 1001px)";
 
 export default function ResponsiveNav({ children, cta, theme }: { children: ReactNode; cta: ReactNode; theme: NavTheme }) {
   const [open, setOpen] = useState(false);

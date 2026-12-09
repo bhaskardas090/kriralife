@@ -1,6 +1,6 @@
 # Kriralife website
 
-Static Next.js site (Home, Codeveda, ForeverDays), ported from the Kriralife design canvas.
+Static Next.js site (Home, Codeveda, ForeverDays, Presently), ported from the Kriralife design canvas.
 
 ```bash
 npm install
@@ -24,7 +24,7 @@ NEXT_PUBLIC_SITE_URL=https://www.example.com npm run build
 
 - Every page is pre-rendered HTML (interactive bits hydrate on top), one `<h1>` per page, semantic landmarks
 - Per-page `<title>`, meta description, keywords, canonical URL, Open Graph + Twitter large-image card (`lib/metadata.ts`)
-- JSON-LD: Organization, WebSite, WebPage, BreadcrumbList, WebApplication (Codeveda), MobileApplication (ForeverDays), course list
+- JSON-LD: Organization, WebSite, WebPage, BreadcrumbList, WebApplication (Codeveda), MobileApplication (ForeverDays, Presently), course list
 - `sitemap.xml` (with image entries), `robots.txt`, `manifest.webmanifest`, favicon + Apple touch icon, `noindex` 404
 - Self-hosted fonts via `next/font` (no render-blocking Google Fonts request), width/height on all images, lazy-loading below the fold
 

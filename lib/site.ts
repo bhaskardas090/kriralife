@@ -5,7 +5,7 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://kriralife.
 export const SITE_NAME = "Kriralife";
 export const SITE_TAGLINE = "Thoughtful software for everyday life";
 export const SITE_DESCRIPTION =
-  "Kriralife is an independent product studio building small, focused apps — Codeveda for learning to code and ForeverDays for remembering the days that matter.";
+  "Kriralife is an independent product studio building small, focused apps — Codeveda for learning to code, ForeverDays for remembering the days that matter and Presently for spending less time scrolling.";
 export const CONTACT_EMAIL = "bhaskardaswork@gmail.com";
 export const OG_IMAGE = { url: "/og-image.jpg", width: 1200, height: 630, alt: "Kriralife — Software for a better everyday" };
 
@@ -15,6 +15,8 @@ export const ROUTES = {
   foreverdays: "/foreverdays/",
   updates: "/updates/",
   foreverdaysPrivacy: "/foreverdays/privacy/",
+  presently: "/presently/",
+  presentlyPrivacy: "/presently/privacy/",
 } as const;
 
 export const CODEVEDA_URL = "https://www.codeveda.dev";

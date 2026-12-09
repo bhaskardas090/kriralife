@@ -23,6 +23,8 @@ export const metadata: Metadata = {
     "ForeverDays",
     "birthday reminder app",
     "anniversary reminder",
+    "Presently",
+    "screen time app",
   ],
   category: "technology",
   alternates: { canonical: "/" },

@@ -35,6 +35,10 @@ export default function SiteHeader({ current }: { current: "home" | "updates" })
             <span aria-hidden="true" style={{ width: "8px", height: "8px", borderRadius: "3px", background: "#B33650" }} />
             ForeverDays
           </Link>
+          <Link href={ROUTES.presently} style={navLink}>
+            <span aria-hidden="true" style={{ width: "8px", height: "8px", borderRadius: "3px", background: "#6CAB4A" }} />
+            Presently
+          </Link>
           <Link href={ROUTES.updates} {...linkProps("updates")}>
             Journal
           </Link>

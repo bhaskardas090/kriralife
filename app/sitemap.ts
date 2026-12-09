@@ -43,5 +43,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "yearly",
       priority: 0.3,
     },
+    {
+      url: absoluteUrl(ROUTES.presently),
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.9,
+      images: [
+        absoluteUrl("/images/presently-home.webp"),
+        absoluteUrl("/images/presently-over-limit.webp"),
+        absoluteUrl("/images/presently-stats-week.webp"),
+        absoluteUrl("/images/presently-tasks.webp"),
+        absoluteUrl("/images/presently-stats-month.webp"),
+        absoluteUrl("/images/presently-settings.webp"),
+      ],
+    },
+    {
+      url: absoluteUrl(ROUTES.presentlyPrivacy),
+      lastModified,
+      changeFrequency: "yearly",
+      priority: 0.3,
+    },
   ];
 }

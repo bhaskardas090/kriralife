@@ -34,6 +34,10 @@ export function ForeverDaysHeader({ current }: { current: "app" | "privacy" }) {
             <span aria-hidden="true" style={{ width: "8px", height: "8px", borderRadius: "3px", background: "#B33650" }} />
             ForeverDays
           </Link>
+          <Link href={ROUTES.presently} style={navLink}>
+            <span aria-hidden="true" style={{ width: "8px", height: "8px", borderRadius: "3px", background: "#6CAB4A" }} />
+            Presently
+          </Link>
         </ResponsiveNav>
       </nav>
     </header>
@@ -48,6 +52,10 @@ export function ForeverDaysFooter({ current }: { current: "app" | "privacy" }) {
           {"ForeverDays is made by Bhaskar Das at Kriralife. Also from the studio: "}
           <Link href={ROUTES.codeveda} style={{ color: "#1E1A1A", fontWeight: "600" }}>
             Codeveda
+          </Link>
+          {" and "}
+          <Link href={ROUTES.presently} style={{ color: "#1E1A1A", fontWeight: "600" }}>
+            Presently
           </Link>
         </p>
         <nav aria-label="Footer" style={{ display: "flex", flexWrap: "wrap", gap: "0 22px" }}>

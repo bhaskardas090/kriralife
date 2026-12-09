@@ -4,6 +4,7 @@ import JsonLd from "@/components/JsonLd";
 import SiteFooter from "@/components/home/SiteFooter";
 import SiteHeader from "@/components/home/SiteHeader";
 import UpdateCard from "@/components/home/UpdateCard";
+import PresentlyMark from "@/components/presently/PresentlyMark";
 import { homeFonts } from "@/lib/fonts";
 import { pageMetadata } from "@/lib/metadata";
 import { CODEVEDA_URL, CONTACT_EMAIL, OG_IMAGE, ROUTES, SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, SITE_URL, SOCIAL_LINKS, absoluteUrl, socialLink } from "@/lib/site";
@@ -38,6 +39,7 @@ const jsonLd = {
       owns: [
         { "@type": "WebApplication", "@id": `${SITE_URL}/codeveda/#app`, name: "Codeveda", url: absoluteUrl(ROUTES.codeveda) },
         { "@type": "MobileApplication", "@id": `${SITE_URL}/foreverdays/#app`, name: "ForeverDays", url: absoluteUrl(ROUTES.foreverdays) },
+        { "@type": "MobileApplication", "@id": `${SITE_URL}/presently/#app`, name: "Presently", url: absoluteUrl(ROUTES.presently) },
       ],
     },
     {
@@ -66,6 +68,7 @@ const jsonLd = {
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Codeveda", url: absoluteUrl(ROUTES.codeveda) },
         { "@type": "ListItem", position: 2, name: "ForeverDays", url: absoluteUrl(ROUTES.foreverdays) },
+        { "@type": "ListItem", position: 3, name: "Presently", url: absoluteUrl(ROUTES.presently) },
       ],
     },
   ],
@@ -246,12 +249,17 @@ export default async function HomePage() {
                     </span>
                     Codeveda
                   </Link>
-                  {" for learning to code, and "}
+                  {" for learning to code, "}
                   <Link href="/foreverdays/" style={{ display: "inline-flex", alignItems: "center", gap: "10px", verticalAlign: "0.14em", padding: "6px 16px 6px 6px", borderRadius: "999px", background: "#F5EFE8", border: "1px solid #E8DED4", color: "#1E1A1A", textDecoration: "none", fontFamily: "var(--font-instrument-serif), Georgia, serif", fontWeight: "400", fontSize: "0.5em", letterSpacing: "0", lineHeight: "1" }}>
                     <img src="/images/foreverdays-icon.webp" alt="" width="34" height="34" style={{ display: "block", flex: "none", width: "34px", height: "34px", borderRadius: "9px" }} loading="lazy" decoding="async" />
                     ForeverDays
                   </Link>
-                  {" for remembering the people you love."}
+                  {" for remembering the people you love, and "}
+                  <Link href="/presently/" style={{ display: "inline-flex", alignItems: "center", gap: "10px", verticalAlign: "0.14em", padding: "6px 16px 6px 6px", borderRadius: "999px", background: "#F7F3EA", border: "1px solid #E3DCCD", color: "#1D2321", textDecoration: "none", fontFamily: "var(--font-nunito), sans-serif", fontSize: "0.44em", fontWeight: "900", letterSpacing: "-0.02em", lineHeight: "1" }}>
+                    <PresentlyMark id="home-pill-presently" size={34} style={{ flex: "none", borderRadius: "9px" }} />
+                    Presently
+                  </Link>
+                  {" for scrolling less."}
                 </p>
                 <ul aria-label="Kinds of products" style={{ margin: "36px 0 0", padding: "0", listStyle: "none", display: "flex", flexWrap: "wrap", gap: "10px" }}>
                   <li style={{ display: "inline-flex", alignItems: "center", gap: "8px", padding: "10px 16px", borderRadius: "999px", background: "#E8F1FC", fontSize: "15px", fontWeight: "700", color: "#1B2A44" }}>
@@ -292,11 +300,11 @@ export default async function HomePage() {
                     The products
                   </p>
                   <h2 style={{ margin: "14px 0 0", fontFamily: "var(--font-nunito), var(--font-nunito-sans), sans-serif", fontWeight: "900", fontSize: "clamp(34px, 4.4vw, 58px)", lineHeight: "1.04", letterSpacing: "-0.03em", color: "#1B2A44" }}>
-                    Two products, two personalities.
+                    Three products, three personalities.
                   </h2>
                 </div>
                 <p style={{ flex: "0 1 420px", margin: "0", fontSize: "17px", lineHeight: "1.6", color: "#51607A" }}>
-                  Each one is designed around the people who use it — a playful school for learning to code, and a calm little app for the days that matter. Open either for the full story.
+                  Each one is designed around the people who use it — a playful school for learning to code, a calm little app for the days that matter, and a gentle nudge to put the phone down. Open any of them for the full story.
                 </p>
               </div>
               <article className="kl-reveal" style={{ display: "flex", flexWrap: "wrap", backgroundColor: "#15123A", backgroundImage: "radial-gradient(rgba(255,247,234,0.09) 1.2px, transparent 1.6px)", backgroundSize: "26px 26px", color: "#FFF7EA", border: "2px solid #0A0820", borderRadius: "28px", boxShadow: "8px 8px 0 #7B5CFF", overflow: "hidden", fontFamily: "var(--font-bricolage), system-ui, sans-serif" }}>
@@ -510,6 +518,77 @@ export default async function HomePage() {
                         </span>
                         <span style={{ fontSize: "14px", lineHeight: "1.4" }}>
                           Wedding Anniversary is in 7 days. Start planning!
+                        </span>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              <article className="kl-reveal" style={{ marginTop: "40px", display: "flex", flexWrap: "wrap", background: "#F7F3EA", color: "#1D2321", border: "1px solid #E3DCCD", borderRadius: "28px", overflow: "hidden", fontFamily: "var(--font-nunito-sans), system-ui, sans-serif" }}>
+                <div style={{ flex: "1 1 440px", minWidth: "0", padding: "clamp(28px, 4vw, 56px)", display: "flex", flexDirection: "column", justifyContent: "center", gap: "22px" }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
+                    <PresentlyMark id="home-card-presently" size={56} style={{ flex: "none", borderRadius: "14px", boxShadow: "0 10px 24px rgba(63,111,104,0.24)" }} />
+                    <div style={{ display: "flex", flexDirection: "column", gap: "3px" }}>
+                      <h3 style={{ margin: "0", fontFamily: "var(--font-nunito), sans-serif", fontWeight: "900", fontSize: "30px", lineHeight: "1", letterSpacing: "-0.02em" }}>
+                        Presently
+                      </h3>
+                      <span style={{ fontSize: "14px", color: "#56605C" }}>
+                        Be present.
+                      </span>
+                    </div>
+                  </div>
+                  <p style={{ margin: "6px 0 0", fontFamily: "var(--font-nunito), sans-serif", fontWeight: "900", fontSize: "clamp(42px, 4.6vw, 66px)", lineHeight: "1.02", letterSpacing: "-0.035em" }}>
+                    Less scrolling.
+                    <br />
+                    <span style={{ color: "#3F6F68" }}>
+                      More living.
+                    </span>
+                  </p>
+                  <p style={{ margin: "0", maxWidth: "480px", fontSize: "17px", lineHeight: "1.6", color: "#56605C" }}>
+                    Give the apps that pull you in a set amount of time for each part of the day. When it runs out, Presently calmly steps in — and your usage never leaves your phone.
+                  </p>
+                  <ul style={{ margin: "0", padding: "0", listStyle: "none", display: "flex", flexDirection: "column", gap: "12px", fontSize: "16px", lineHeight: "1.45" }}>
+                    {["Morning, Afternoon and Evening limits for the apps you pick", "A calm stop when time's up — more time always has a cost", "An honest companion with a daily score and mood"].map((item) => (
+                      <li key={item} style={{ display: "flex", alignItems: "flex-start", gap: "10px" }}>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3F6F68" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flex: "none", marginTop: "1px" }}>
+                          <path d="M5 12.5l4.5 4.5L19 7.5" />
+                        </svg>
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: "12px", marginTop: "4px" }}>
+                    <Link href="/presently/" style={{ display: "inline-flex", alignItems: "center", gap: "8px", minHeight: "52px", padding: "0 24px", borderRadius: "999px", background: "#3F6F68", color: "#FFFFFF", textDecoration: "none", fontWeight: "700", fontSize: "16px", boxShadow: "0 10px 24px rgba(63,111,104,0.22)" }}>
+                      Explore Presently
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <path d="M5 12h14M13 6l6 6-6 6" />
+                      </svg>
+                    </Link>
+                  </div>
+                  <p style={{ margin: "0", fontSize: "14px", color: "#56605C" }}>
+                    For Android · Coming soon to Google Play
+                  </p>
+                </div>
+                <div style={{ flex: "1 1 460px", minWidth: "0", background: "#EFEADF", padding: "clamp(28px, 4vw, 56px) clamp(16px, 3vw, 40px)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                  <div style={{ position: "relative", width: "100%", maxWidth: "460px", height: "600px" }}>
+                    <div className="kl-float" style={{ animationDuration: "9s", animationDelay: "-3s", position: "absolute", left: "0", top: "64px", width: "220px", maxWidth: "58%", padding: "8px", borderRadius: "38px", background: "#1F2826", boxShadow: "0 28px 56px rgba(40,60,50,0.18)", transform: "rotate(-6deg)" }}>
+                      <img src="/images/presently-over-limit.webp" alt="Presently over-limit screen: You're 11 min past your Afternoon limit, with options to watch a video, extend with PIN or go back to your tasks" style={{ display: "block", width: "100%", height: "auto", borderRadius: "31px" }} width="920" height="1840" loading="lazy" decoding="async" />
+                    </div>
+                    <div className="kl-float" style={{ animationDuration: "8s", position: "absolute", right: "2%", top: "0", zIndex: "2", width: "268px", maxWidth: "72%", padding: "9px", borderRadius: "46px", background: "#1F2826", boxShadow: "0 36px 72px rgba(40,60,50,0.24)" }}>
+                      <img src="/images/presently-home.webp" alt="Presently Home: the companion is very happy with a score of 98 out of 100" style={{ display: "block", width: "100%", height: "auto", borderRadius: "38px" }} width="920" height="1840" loading="lazy" decoding="async" />
+                    </div>
+                    <div className="kl-float-sm" style={{ animationDelay: "-2s", position: "absolute", left: "0", bottom: "22px", zIndex: "3", width: "280px", maxWidth: "86%", padding: "14px 16px", borderRadius: "22px", background: "#FFFCF6", boxShadow: "0 18px 44px rgba(40,60,50,0.16)", display: "flex", alignItems: "flex-start", gap: "12px" }}>
+                      <span aria-hidden="true" style={{ width: "40px", height: "40px", flex: "none", borderRadius: "12px", background: "#F6E2CD", color: "#8A4E22", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                          <path d="M6 3h12M6 21h12M7 3c0 5 10 5 10 9s-10 4-10 9M17 3c0 5-10 5-10 9s10 4 10 9" />
+                        </svg>
+                      </span>
+                      <span style={{ minWidth: "0", display: "flex", flexDirection: "column", gap: "3px" }}>
+                        <span style={{ fontSize: "13px", fontWeight: "700", color: "#8A4E22" }}>
+                          Afternoon · Time&apos;s up
+                        </span>
+                        <span style={{ fontSize: "14px", lineHeight: "1.4" }}>
+                          That&apos;s okay — here are your options.
                         </span>
                       </span>
                     </div>
