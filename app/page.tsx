@@ -7,7 +7,7 @@ import UpdateCard from "@/components/home/UpdateCard";
 import PresentlyMark from "@/components/presently/PresentlyMark";
 import { homeFonts } from "@/lib/fonts";
 import { pageMetadata } from "@/lib/metadata";
-import { CODEVEDA_URL, CONTACT_EMAIL, OG_IMAGE, ROUTES, SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, SITE_URL, SOCIAL_LINKS, absoluteUrl, socialLink } from "@/lib/site";
+import { CODEVEDA_URL, CONTACT_EMAIL, FOREVERDAYS_APP_STORE_URL, FOREVERDAYS_GOOGLE_PLAY_URL, OG_IMAGE, ROUTES, SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, SITE_URL, SOCIAL_LINKS, absoluteUrl, socialLink } from "@/lib/site";
 import { getUpdates } from "@/lib/updates";
 
 const title = `${SITE_NAME} — ${SITE_TAGLINE}`;
@@ -489,12 +489,15 @@ export default async function HomePage() {
                         <path d="M5 12h14M13 6l6 6-6 6" />
                       </svg>
                     </Link>
-                    <a href="#" style={{ display: "inline-flex", alignItems: "center", minHeight: "52px", padding: "0 22px", borderRadius: "999px", background: "#FDFBF9", color: "#1E1A1A", border: "1px solid #E3D8CD", textDecoration: "none", fontWeight: "600", fontSize: "16px" }}>
-                      Get the app [link]
+                    <a href={FOREVERDAYS_APP_STORE_URL} style={{ display: "inline-flex", alignItems: "center", minHeight: "52px", padding: "0 22px", borderRadius: "999px", background: "#FDFBF9", color: "#1E1A1A", border: "1px solid #E3D8CD", textDecoration: "none", fontWeight: "600", fontSize: "16px" }}>
+                      Download for iPhone
+                    </a>
+                    <a href={FOREVERDAYS_GOOGLE_PLAY_URL} style={{ display: "inline-flex", alignItems: "center", minHeight: "52px", padding: "0 22px", borderRadius: "999px", background: "#FDFBF9", color: "#1E1A1A", border: "1px solid #E3D8CD", textDecoration: "none", fontWeight: "600", fontSize: "16px" }}>
+                      Download for Android
                     </a>
                   </div>
                   <p style={{ margin: "0", fontSize: "14px", color: "#6E6660" }}>
-                    Available on [iOS · Android (soon)]
+                    Free on the App Store and Google Play
                   </p>
                 </div>
                 <div style={{ flex: "1 1 460px", minWidth: "0", background: "#EFE6DC", padding: "clamp(28px, 4vw, 56px) clamp(16px, 3vw, 40px)", display: "flex", alignItems: "center", justifyContent: "center" }}>

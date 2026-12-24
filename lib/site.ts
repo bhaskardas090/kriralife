@@ -21,6 +21,10 @@ export const ROUTES = {
 
 export const CODEVEDA_URL = "https://www.codeveda.dev";
 
+// No country in the App Store link, so Apple opens the visitor's own storefront.
+export const FOREVERDAYS_APP_STORE_URL = "https://apps.apple.com/app/id6824836121";
+export const FOREVERDAYS_GOOGLE_PLAY_URL = "https://play.google.com/store/apps/details?id=dev.codeveda.foreverdays";
+
 // Kriralife has no accounts of its own yet; the studio posts through Codeveda's.
 export const SOCIAL_LINKS = [
   { name: "YouTube", href: "https://www.youtube.com/@codeveda-dev" },

@@ -6,7 +6,7 @@ import { ForeverDaysFooter, ForeverDaysHeader } from "@/components/foreverdays/F
 import PrepChecklist from "@/components/foreverdays/PrepChecklist";
 import { foreverdaysFonts } from "@/lib/fonts";
 import { pageMetadata } from "@/lib/metadata";
-import { ORG_REF, ROUTES, SITE_NAME, WEBSITE_REF, absoluteUrl } from "@/lib/site";
+import { FOREVERDAYS_APP_STORE_URL, FOREVERDAYS_GOOGLE_PLAY_URL, ORG_REF, ROUTES, SITE_NAME, WEBSITE_REF, absoluteUrl } from "@/lib/site";
 
 const title = "ForeverDays — Birthday & anniversary reminder app";
 const description =
@@ -34,6 +34,8 @@ const jsonLd = {
       url: pageUrl,
       description,
       applicationCategory: "LifestyleApplication",
+      operatingSystem: "iOS, Android",
+      downloadUrl: [FOREVERDAYS_APP_STORE_URL, FOREVERDAYS_GOOGLE_PLAY_URL],
       image: absoluteUrl("/images/foreverdays-icon.webp"),
       screenshot: [
         absoluteUrl("/images/foreverdays-upcoming.webp"),
@@ -113,7 +115,14 @@ export default function ForeverDaysPage() {
                 </a>
               </div>
               <p className="kl-in" style={{ animationDelay: "340ms", margin: "22px 0 0", fontSize: "14px", color: "#6E6660" }}>
-                Available on [iOS · Android (soon)]
+                {"Available for "}
+                <a href={FOREVERDAYS_APP_STORE_URL} style={{ fontWeight: "600" }}>
+                  iPhone
+                </a>
+                {" and "}
+                <a href={FOREVERDAYS_GOOGLE_PLAY_URL} style={{ fontWeight: "600" }}>
+                  Android
+                </a>
               </p>
             </div>
             <div style={{ flex: "1 1 480px", minWidth: "0", display: "flex", justifyContent: "center" }}>
@@ -381,12 +390,15 @@ export default function ForeverDaysPage() {
                 Be the one who remembers — and shows up ready.
               </p>
               <div style={{ marginTop: "32px", display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "12px" }}>
-                <a href="#" style={{ display: "inline-flex", alignItems: "center", gap: "8px", minHeight: "56px", padding: "0 28px", borderRadius: "999px", background: "#B33650", color: "#FFFFFF", textDecoration: "none", fontWeight: "600", fontSize: "17px", boxShadow: "0 10px 24px rgba(179,54,80,0.25)" }}>
-                  Get ForeverDays [link]
+                <a href={FOREVERDAYS_APP_STORE_URL} style={{ display: "inline-flex", alignItems: "center", minHeight: "56px", padding: "0 28px", borderRadius: "999px", background: "#B33650", color: "#FFFFFF", textDecoration: "none", fontWeight: "600", fontSize: "17px", boxShadow: "0 10px 24px rgba(179,54,80,0.25)" }}>
+                  Download for iPhone
+                </a>
+                <a href={FOREVERDAYS_GOOGLE_PLAY_URL} style={{ display: "inline-flex", alignItems: "center", minHeight: "56px", padding: "0 28px", borderRadius: "999px", background: "#B33650", color: "#FFFFFF", textDecoration: "none", fontWeight: "600", fontSize: "17px", boxShadow: "0 10px 24px rgba(179,54,80,0.25)" }}>
+                  Download for Android
                 </a>
               </div>
               <p style={{ margin: "18px 0 0", fontSize: "14px", color: "#6E6660" }}>
-                Available on [iOS · Android] · [free / your pricing]
+                Free on the App Store and Google Play, with an optional Pro plan
               </p>
             </div>
           </section>
