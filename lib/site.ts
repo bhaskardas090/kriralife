@@ -6,7 +6,7 @@ export const SITE_NAME = "Kriralife";
 export const SITE_TAGLINE = "Thoughtful software for everyday life";
 export const SITE_DESCRIPTION =
   "Kriralife is an independent product studio building small, focused apps — Codeveda for learning to code, ForeverDays for remembering the days that matter and Presently for spending less time scrolling.";
-export const CONTACT_EMAIL = "bhaskardaswork@gmail.com";
+export const CONTACT_EMAIL = "kriralife@gmail.com";
 export const OG_IMAGE = { url: "/og-image.jpg", width: 1200, height: 630, alt: "Kriralife — Software for a better everyday" };
 
 export const ROUTES = {
