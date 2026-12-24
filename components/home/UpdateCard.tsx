@@ -1,82 +1,41 @@
-import Link from "next/link";
-import type { CSSProperties } from "react";
-import { ROUTES } from "@/lib/site";
-import { isoDate, updateAnchor, type StudioUpdate, type UpdateProduct } from "@/lib/updates";
+import SocialIcon from "@/components/home/SocialIcon";
+import type { Platform, SocialUpdate } from "@/lib/updates";
 
-export const TYPE_COLORS: Record<StudioUpdate["type"], { bg: string; fg: string }> = {
-  Feature: { bg: "#7B5CFF", fg: "#FFFFFF" },
-  "New Content": { bg: "#1BA982", fg: "#FFFFFF" },
-  Update: { bg: "#FEAE33", fg: "#1B2A44" },
-};
+export const PLATFORM_NAMES: Record<Platform, string> = { youtube: "YouTube", instagram: "Instagram", linkedin: "LinkedIn" };
 
-export function TypeBadge({ type }: { type: StudioUpdate["type"] }) {
-  const colors = TYPE_COLORS[type] ?? TYPE_COLORS.Update;
+const formatDate = (date: string) =>
+  new Date(date).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" });
+
+export default function UpdateCard({ update, headingLevel: Heading = "h3" }: { update: SocialUpdate; headingLevel?: "h2" | "h3" }) {
+  const platform = PLATFORM_NAMES[update.platform];
   return (
-    <span style={{ padding: "4px 10px", borderRadius: "999px", background: colors.bg, color: colors.fg, fontSize: "12px", fontWeight: "700" }}>
-      {type}
-    </span>
-  );
-}
-
-// Each product keeps the palette of its own page (see app/codeveda and app/foreverdays).
-export const PRODUCT_STYLES: Record<UpdateProduct, { name: string; badgeBg: string; badgeFg: string; banner: CSSProperties; tile: CSSProperties }> = {
-  codeveda: {
-    name: "Codeveda",
-    badgeBg: "#15123A",
-    badgeFg: "#FFF7EA",
-    banner: { backgroundColor: "#15123A", backgroundImage: "radial-gradient(rgba(255,247,234,0.09) 1.2px, transparent 1.6px)", backgroundSize: "20px 20px" },
-    tile: { background: "#FFF7EA", border: "2px solid #0A0820", boxShadow: "6px 6px 0 #7B5CFF" },
-  },
-  foreverdays: {
-    name: "ForeverDays",
-    badgeBg: "#F7E4E6",
-    badgeFg: "#8E2A40",
-    banner: { backgroundColor: "#F5EFE8", backgroundImage: "radial-gradient(rgba(179,54,80,0.1) 1.2px, transparent 1.6px)", backgroundSize: "20px 20px" },
-    tile: { background: "#FDFBF9", border: "1px solid #E3D8CD", boxShadow: "0 14px 30px rgba(179,54,80,0.18)" },
-  },
-};
-
-export const productStyle = (update: Pick<StudioUpdate, "product">) => PRODUCT_STYLES[update.product ?? "codeveda"] ?? PRODUCT_STYLES.codeveda;
-
-export function ProductBadge({ update }: { update: Pick<StudioUpdate, "product"> }) {
-  const style = productStyle(update);
-  return (
-    <span style={{ padding: "4px 10px", borderRadius: "999px", background: style.badgeBg, color: style.badgeFg, fontSize: "12px", fontWeight: "700" }}>
-      {style.name}
-    </span>
-  );
-}
-
-export default function UpdateCard({ update }: { update: StudioUpdate }) {
-  const style = productStyle(update);
-  return (
-    <article className="kl-lift" style={{ flex: "1 1 320px", minWidth: "0", background: "#FFFFFF", border: "1px solid #E3ECE8", borderRadius: "26px", overflow: "hidden", display: "flex", flexDirection: "column" }}>
-      <div aria-hidden="true" style={{ position: "relative", aspectRatio: "1200 / 560", display: "flex", alignItems: "center", justifyContent: "center", ...style.banner }}>
-        <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: "84px", height: "84px", borderRadius: "24px", ...style.tile, fontSize: "42px", lineHeight: "1", transform: "rotate(-4deg)" }}>
-          {update.icon || "✨"}
+    <article className="kl-lift" style={{ height: "100%", background: "#FFFFFF", border: "1px solid #E3ECE8", borderRadius: "26px", overflow: "hidden" }}>
+      <a href={update.url} target="_blank" rel="noopener noreferrer" style={{ display: "flex", flexDirection: "column", height: "100%", color: "#1B2A44", textDecoration: "none" }}>
+        <span style={{ position: "relative", display: "flex", alignItems: "center", justifyContent: "center", aspectRatio: "16 / 9", background: "#EEF8F3", color: "#0A7D6B" }}>
+          {update.image ? (
+            <img src={update.image} alt="" width="1280" height="720" loading="lazy" decoding="async" referrerPolicy="no-referrer" style={{ position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover" }} />
+          ) : (
+            <SocialIcon name={platform} size={44} />
+          )}
         </span>
-      </div>
-      <div style={{ flex: "1", padding: "22px 24px 24px", display: "flex", flexDirection: "column", gap: "10px" }}>
-        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "8px 10px" }}>
-          <ProductBadge update={update} />
-          <TypeBadge type={update.type} />
-          <time dateTime={isoDate(update.date)} style={{ fontSize: "14px", fontWeight: "600", color: "#51607A" }}>
-            {update.date}
-          </time>
-        </div>
-        <h3 style={{ margin: "0", fontFamily: "var(--font-nunito), var(--font-nunito-sans), sans-serif", fontSize: "21px", fontWeight: "800", lineHeight: "1.3", letterSpacing: "-0.01em" }}>
-          {update.title}
-        </h3>
-        <p style={{ margin: "0", fontSize: "15px", lineHeight: "1.6", color: "#51607A", display: "-webkit-box", WebkitLineClamp: 3, WebkitBoxOrient: "vertical", overflow: "hidden" }}>
-          {update.description}
-        </p>
-        <Link href={`${ROUTES.updates}#${updateAnchor(update)}`} aria-label={`Read more: ${update.title}`} style={{ display: "inline-flex", alignItems: "center", gap: "6px", minHeight: "44px", marginTop: "auto", color: "#0A7D6B", textDecoration: "none", fontWeight: "800", fontSize: "15px" }}>
-          Read more
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M5 12h14M13 6l6 6-6 6" />
-          </svg>
-        </Link>
-      </div>
+        <span style={{ display: "flex", flexDirection: "column", gap: "12px", padding: "22px 24px 26px" }}>
+          <span style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "8px 12px", fontSize: "14px", fontWeight: "600", color: "#51607A" }}>
+            <span style={{ display: "inline-flex", alignItems: "center", gap: "7px", padding: "5px 11px", borderRadius: "999px", background: "#1B2A44", color: "#FFFFFF", fontSize: "12px", fontWeight: "700" }}>
+              <SocialIcon name={platform} size={13} />
+              {platform} {update.kind}
+            </span>
+            <time dateTime={update.date}>{formatDate(update.date)}</time>
+          </span>
+          <Heading style={{ margin: "0", fontFamily: "var(--font-nunito), var(--font-nunito-sans), sans-serif", fontWeight: "800", fontSize: "21px", lineHeight: "1.25", letterSpacing: "-0.015em" }}>
+            {update.title}
+          </Heading>
+          {update.description && (
+            <span style={{ display: "-webkit-box", WebkitBoxOrient: "vertical", WebkitLineClamp: 3, overflow: "hidden", fontSize: "15px", lineHeight: "1.6", color: "#51607A" }}>
+              {update.description}
+            </span>
+          )}
+        </span>
+      </a>
     </article>
   );
 }

@@ -3,11 +3,12 @@ import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
 import SiteFooter from "@/components/home/SiteFooter";
 import SiteHeader from "@/components/home/SiteHeader";
+import SocialIcon from "@/components/home/SocialIcon";
 import UpdateCard from "@/components/home/UpdateCard";
 import PresentlyMark from "@/components/presently/PresentlyMark";
 import { homeFonts } from "@/lib/fonts";
 import { pageMetadata } from "@/lib/metadata";
-import { CODEVEDA_URL, CONTACT_EMAIL, FOREVERDAYS_APP_STORE_URL, FOREVERDAYS_GOOGLE_PLAY_URL, OG_IMAGE, ROUTES, SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, SITE_URL, SOCIAL_LINKS, absoluteUrl, socialLink } from "@/lib/site";
+import { CONTACT_EMAIL, FOREVERDAYS_APP_STORE_URL, FOREVERDAYS_GOOGLE_PLAY_URL, OG_IMAGE, ROUTES, SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, SITE_URL, SOCIAL_LINKS, absoluteUrl, socialLink } from "@/lib/site";
 import { getUpdates } from "@/lib/updates";
 
 const title = `${SITE_NAME} — ${SITE_TAGLINE}`;
@@ -672,20 +673,20 @@ export default async function HomePage() {
           <section id="about" style={{ background: "#F3F9F6", padding: "clamp(64px, 8vw, 112px) 0" }}>
             <div style={{ maxWidth: "1200px", margin: "0 auto", padding: "0 clamp(16px, 4vw, 40px)", display: "flex", flexWrap: "wrap", alignItems: "center", gap: "40px 72px" }}>
               <div className="kl-reveal" style={{ flex: "1 1 340px", minWidth: "0", maxWidth: "460px", position: "relative" }}>
-                <img src="/images/bhaskar-das.webp" alt="Bhaskar Das, the maker behind Kriralife" style={{ position: "relative", display: "block", width: "100%", height: "auto", aspectRatio: "960 / 913", borderRadius: "32px", background: "#EEF8F3" }} width="960" height="913" loading="lazy" decoding="async" />
+                <img src="/images/kriralife-makers.webp" alt="Illustration of Bhaskar Das and his wife, the couple behind Kriralife" style={{ position: "relative", display: "block", width: "100%", height: "auto", aspectRatio: "1 / 1", borderRadius: "32px", background: "#F0EFFE" }} width="960" height="960" loading="lazy" decoding="async" />
               </div>
               <div className="kl-reveal" style={{ flex: "1 1 480px", minWidth: "0" }}>
                 <p style={{ margin: "0", fontSize: "13px", fontWeight: "800", letterSpacing: "0.1em", textTransform: "uppercase", color: "#0A7D6B" }}>
-                  The maker
+                  The makers
                 </p>
                 <h2 style={{ margin: "14px 0 0", fontFamily: "var(--font-nunito), var(--font-nunito-sans), sans-serif", fontWeight: "900", fontSize: "clamp(34px, 4.4vw, 56px)", lineHeight: "1.06", letterSpacing: "-0.03em", color: "#1B2A44" }}>
-                  Hi, I'm Bhaskar Das — the person behind Kriralife.
+                  Two lifelong partners, building Kriralife together.
                 </h2>
                 <p style={{ margin: "24px 0 0", fontSize: "clamp(19px, 1.8vw, 22px)", lineHeight: "1.55", color: "#1B2A44" }}>
-                  I'm a developer who builds the products I wish existed. I take each one from idea to launch — design, code and support — so every detail gets real attention.
+                  Hi, I'm Bhaskar Das. My wife and I are partners in life and in work, and Kriralife is our team of two. We build the products we wish existed, and we care about every detail.
                 </p>
                 <p style={{ margin: "18px 0 0", fontSize: "17px", lineHeight: "1.7", color: "#51607A" }}>
-                  Codeveda started as a way out of tutorial hell — learning to code by reading and playing, not sitting through hours of video. ForeverDays came from [the date you almost forgot]. Both keep improving based on what people who use them tell me.
+                  Codeveda started as a way out of tutorial hell — learning to code by reading and playing, not sitting through hours of video. ForeverDays is for remembering the people and days that matter most. Both keep improving based on what people who use them tell us.
                 </p>
                 <div style={{ marginTop: "32px", display: "flex", flexWrap: "wrap", gap: "12px" }}>
                   <a href="#contact" style={{ display: "inline-flex", alignItems: "center", minHeight: "50px", padding: "0 24px", borderRadius: "999px", background: "#0A7D6B", color: "#FFFFFF", textDecoration: "none", fontWeight: "700", fontSize: "16px" }}>
@@ -701,35 +702,33 @@ export default async function HomePage() {
               </div>
             </div>
           </section>
-          <section id="journal" style={{ maxWidth: "1200px", margin: "0 auto", padding: "clamp(64px, 8vw, 112px) clamp(16px, 4vw, 40px)" }}>
-            <div className="kl-reveal" style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-end", justifyContent: "space-between", gap: "16px 48px" }}>
-              <div style={{ flex: "1 1 520px", minWidth: "0" }}>
-                <p style={{ margin: "0", fontSize: "13px", fontWeight: "800", letterSpacing: "0.1em", textTransform: "uppercase", color: "#0A7D6B" }}>
-                  Journal
-                </p>
-                <h2 style={{ margin: "14px 0 0", fontFamily: "var(--font-nunito), var(--font-nunito-sans), sans-serif", fontWeight: "900", fontSize: "clamp(34px, 4.4vw, 58px)", lineHeight: "1.04", letterSpacing: "-0.03em", color: "#1B2A44" }}>
-                  Fresh from the studio.
-                </h2>
+          {updates.length > 0 && (
+            <section id="updates" style={{ maxWidth: "1200px", margin: "0 auto", padding: "clamp(64px, 8vw, 112px) clamp(16px, 4vw, 40px)" }}>
+              <div className="kl-reveal" style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-end", justifyContent: "space-between", gap: "16px 48px" }}>
+                <div style={{ flex: "1 1 520px", minWidth: "0" }}>
+                  <p style={{ margin: "0", fontSize: "13px", fontWeight: "800", letterSpacing: "0.1em", textTransform: "uppercase", color: "#0A7D6B" }}>
+                    Updates
+                  </p>
+                  <h2 style={{ margin: "14px 0 0", fontFamily: "var(--font-nunito), var(--font-nunito-sans), sans-serif", fontWeight: "900", fontSize: "clamp(34px, 4.4vw, 58px)", lineHeight: "1.04", letterSpacing: "-0.03em", color: "#1B2A44" }}>
+                    Fresh from the studio.
+                  </h2>
+                </div>
+                <Link href={ROUTES.updates} style={{ display: "inline-flex", alignItems: "center", gap: "8px", minHeight: "50px", padding: "0 22px", borderRadius: "999px", background: "#FFFFFF", color: "#1B2A44", border: "1.5px solid #CBD6E2", textDecoration: "none", fontWeight: "700", fontSize: "16px" }}>
+                  All updates
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                </Link>
               </div>
-              <Link href={ROUTES.updates} style={{ display: "inline-flex", alignItems: "center", gap: "8px", minHeight: "50px", padding: "0 22px", borderRadius: "999px", background: "#FFFFFF", color: "#1B2A44", border: "1.5px solid #CBD6E2", textDecoration: "none", fontWeight: "700", fontSize: "16px" }}>
-                All updates
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M5 12h14M13 6l6 6-6 6" />
-                </svg>
-              </Link>
-            </div>
-            {updates.length > 0 ? (
-              <div className="kl-reveal" style={{ marginTop: "48px", display: "flex", flexWrap: "wrap", gap: "24px" }}>
+              <ul className="kl-reveal" style={{ margin: "48px 0 0", padding: "0", listStyle: "none", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))", gap: "24px" }}>
                 {updates.map((update) => (
-                  <UpdateCard key={update.id} update={update} />
+                  <li key={update.url}>
+                    <UpdateCard update={update} />
+                  </li>
                 ))}
-              </div>
-            ) : (
-              <p className="kl-reveal" style={{ margin: "48px 0 0", fontSize: "17px", lineHeight: "1.6", color: "#51607A" }}>
-                New updates are on their way. Meanwhile, see what&apos;s new on <a href={`${CODEVEDA_URL}/updates`}>codeveda.dev</a>.
-              </p>
-            )}
-          </section>
+              </ul>
+            </section>
+          )}
           <section id="follow" style={{ padding: "0 clamp(16px, 4vw, 40px) clamp(64px, 8vw, 112px)" }}>
             <div className="kl-reveal" style={{ position: "relative", overflow: "hidden", maxWidth: "1120px", margin: "0 auto", padding: "clamp(36px, 5vw, 64px)", borderRadius: "36px", background: "#1B2A44", color: "#FFFFFF", display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "32px 56px" }}>
               <span aria-hidden="true" className="kl-follow-dot" style={{ position: "absolute", right: "-60px", top: "-70px", width: "220px", height: "220px", borderRadius: "999px", background: "#FEAE33" }} />
@@ -748,9 +747,10 @@ export default async function HomePage() {
                 </p>
               </div>
               <ul aria-label="Social profiles" style={{ position: "relative", flex: "1 1 380px", minWidth: "0", margin: "0", padding: "0", listStyle: "none", display: "flex", flexWrap: "wrap", gap: "10px" }}>
-                {SOCIAL_LINKS.map((social, i) => (
+                {SOCIAL_LINKS.filter((social) => social.name !== "GitHub").map((social, i) => (
                   <li key={social.name}>
                     <a href={social.href} target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: "8px", minHeight: "54px", padding: "0 24px", borderRadius: "999px", background: i === 0 ? "#FEAE33" : "#FFFFFF", color: "#1B2A44", textDecoration: "none", fontSize: "16px", fontWeight: "800" }}>
+                      <SocialIcon name={social.name} />
                       {social.name}
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                         <path d="M7 17L17 7M9 7h8v8" />

@@ -7,6 +7,8 @@ export const SITE_TAGLINE = "Thoughtful software for everyday life";
 export const SITE_DESCRIPTION =
   "Kriralife is an independent product studio building small, focused apps — Codeveda for learning to code, ForeverDays for remembering the days that matter and Presently for spending less time scrolling.";
 export const CONTACT_EMAIL = "kriralife@gmail.com";
+// wa.me needs the country code (91, India) and digits only.
+export const WHATSAPP_URL = "https://wa.me/919101326942";
 export const OG_IMAGE = { url: "/og-image.jpg", width: 1200, height: 630, alt: "Kriralife — Software for a better everyday" };
 
 export const ROUTES = {
@@ -25,11 +27,10 @@ export const CODEVEDA_URL = "https://www.codeveda.dev";
 export const FOREVERDAYS_APP_STORE_URL = "https://apps.apple.com/app/id6824836121";
 export const FOREVERDAYS_GOOGLE_PLAY_URL = "https://play.google.com/store/apps/details?id=dev.codeveda.foreverdays";
 
-// Kriralife has no accounts of its own yet; the studio posts through Codeveda's.
 export const SOCIAL_LINKS = [
-  { name: "YouTube", href: "https://www.youtube.com/@codeveda-dev" },
-  { name: "Instagram", href: "https://www.instagram.com/codeveda.dev" },
-  { name: "LinkedIn", href: "https://www.linkedin.com/company/codeveda-dev" },
+  { name: "YouTube", href: "https://www.youtube.com/@kriralife" },
+  { name: "Instagram", href: "https://www.instagram.com/kriralife/" },
+  { name: "LinkedIn", href: "https://www.linkedin.com/company/kriralife" },
   { name: "GitHub", href: "https://github.com/codevedadev" },
   { name: "Facebook", href: "https://www.facebook.com/profile.php?id=61577039070689" },
 ] as const;

@@ -40,7 +40,7 @@ export default function SiteHeader({ current }: { current: "home" | "updates" })
             Presently
           </Link>
           <Link href={ROUTES.updates} {...linkProps("updates")}>
-            Journal
+            Updates
           </Link>
           <Link href="/#about" style={navLink}>
             About

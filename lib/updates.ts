@@ -1,59 +1,80 @@
-import { CODEVEDA_URL } from "./site";
+import { SOCIAL_POSTS } from "./social-posts";
 
-export type UpdateProduct = "codeveda" | "foreverdays";
+export type Platform = "youtube" | "instagram" | "linkedin";
 
-// Mirrors `UpdateType` in codeveda-web. `get-all-updates` returns every product's
-// updates newest first, each with `product` set (`get-updates` is Codeveda-only).
-export type StudioUpdate = {
-  id: string | number;
+export type SocialUpdate = {
+  platform: Platform;
+  kind: "Short" | "Video" | "Reel" | "Post";
   title: string;
-  description: string;
+  description?: string;
+  url: string;
+  /** ISO date or date-time. */
   date: string;
-  type: "New Content" | "Feature" | "Update";
-  icon: string;
-  details?: string[];
-  product?: UpdateProduct;
+  image?: string;
 };
 
-// Tried in order. The Codeveda-only route is a fallback so the Journal isn't empty
-// while a codeveda.dev deploy without `get-all-updates` is live.
-const UPDATES_ENDPOINTS = [
-  `${CODEVEDA_URL}/api/updates/get-all-updates`,
-  `${CODEVEDA_URL}/api/updates/get-updates`,
-];
+// The Kriralife channel (youtube.com/@kriralife). Its public feed lists the 15 newest videos and Shorts.
+const YOUTUBE_FEED = "https://www.youtube.com/feeds/videos.xml?channel_id=UCz5znqBpP6mMp477uusok1w";
 
-async function fetchUpdates(url: string): Promise<StudioUpdate[]> {
-  const res = await fetch(url, { cache: "force-cache" });
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  const body = (await res.json()) as { success?: boolean; updates?: StudioUpdate[] };
-  if (!Array.isArray(body.updates)) throw new Error("response has no updates array");
-  return body.updates;
+const ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'" };
+const decode = (text: string) =>
+  text.replace(/&(?:#x([0-9a-f]+)|#(\d+)|(\w+));/gi, (match, hex, dec, name) =>
+    hex ? String.fromCodePoint(parseInt(hex, 16)) : dec ? String.fromCodePoint(Number(dec)) : (ENTITIES[name] ?? match),
+  );
+
+const tag = (xml: string, name: string) => {
+  const match = xml.match(new RegExp(`<${name}>([\\s\\S]*?)</${name}>`));
+  return match ? decode(match[1]).trim() : undefined;
+};
+
+async function thumbnail(id: string): Promise<string> {
+  // Not every video has the large widescreen image; the small one always exists.
+  const large = `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
+  const found = await fetch(large, { method: "HEAD" }).then((res) => res.ok, () => false);
+  return found ? large : `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 }
 
-// This site is a static export, so this runs once during `next build` and the
-// result is baked into the HTML — rebuild to pick up new updates. (The endpoints
-// send no CORS headers, so the browser couldn't fetch them from kriralife.com anyway.)
-// If every endpoint fails this yields [] rather than failing the build; pages show an empty state.
-export async function getUpdates(limit?: number): Promise<StudioUpdate[]> {
-  for (const url of UPDATES_ENDPOINTS) {
+async function fetchVideos(): Promise<SocialUpdate[]> {
+  // The time in the address keeps Next from reusing the feed cached by an earlier build.
+  const res = await fetch(`${YOUTUBE_FEED}&build=${Date.now()}`, { cache: "force-cache" });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const entries = (await res.text()).match(/<entry>[\s\S]*?<\/entry>/g) ?? [];
+  const videos = await Promise.all(
+    entries.map(async (entry): Promise<SocialUpdate | null> => {
+      const id = tag(entry, "yt:videoId");
+      const title = tag(entry, "title");
+      const date = tag(entry, "published");
+      if (!id || !title || !date) return null;
+      const isShort = entry.includes(`youtube.com/shorts/${id}`);
+      return {
+        platform: "youtube",
+        kind: isShort ? "Short" : "Video",
+        title,
+        // The first line says what the video is about; the rest is links.
+        description: tag(entry, "media:description")?.split("\n")[0].trim() || undefined,
+        url: isShort ? `https://www.youtube.com/shorts/${id}` : `https://www.youtube.com/watch?v=${id}`,
+        date,
+        image: await thumbnail(id),
+      };
+    }),
+  );
+  return videos.filter((video) => video !== null);
+}
+
+// This site is a static export, so this runs once during `next build`: rebuild to pick up new
+// videos. YouTube's feed fails now and then, so it's tried a few times. If it still fails, the
+// videos are left out rather than failing the build.
+export async function getUpdates(limit?: number): Promise<SocialUpdate[]> {
+  let videos: SocialUpdate[] = [];
+  for (let attempt = 1; attempt <= 3; attempt++) {
     try {
-      const updates = await fetchUpdates(url);
-      return limit ? updates.slice(0, limit) : updates;
+      videos = await fetchVideos();
+      break;
     } catch (error) {
-      console.warn(`Could not load updates from ${url} (${error instanceof Error ? error.message : error})`);
+      console.warn(`Could not load YouTube videos, try ${attempt} of 3 (${error instanceof Error ? error.message : error})`);
+      await new Promise((resolve) => setTimeout(resolve, attempt * 1000));
     }
   }
-  return [];
-}
-
-export const updateAnchor = (update: Pick<StudioUpdate, "id">) => `update-${update.id}`;
-
-// ISO date for <time dateTime>; undefined when the display string doesn't parse.
-export function isoDate(date: string): string | undefined {
-  const d = new Date(date);
-  if (Number.isNaN(d.getTime())) return undefined;
-  // "Aug 1, 2026" parses as local midnight; read it back in local time, not via
-  // toISOString(), which would shift it a day back in zones ahead of UTC.
-  const pad = (n: number) => String(n).padStart(2, "0");
-  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const updates = [...videos, ...SOCIAL_POSTS].sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
+  return limit ? updates.slice(0, limit) : updates;
 }

@@ -28,6 +28,13 @@ NEXT_PUBLIC_SITE_URL=https://www.example.com npm run build
 - `sitemap.xml` (with image entries), `robots.txt`, `manifest.webmanifest`, favicon + Apple touch icon, `noindex` 404
 - Self-hosted fonts via `next/font` (no render-blocking Google Fonts request), width/height on all images, lazy-loading below the fold
 
+## Updates (YouTube, Instagram, LinkedIn)
+
+The home page shows the three newest items (the section is hidden while there are none) and `/updates/`
+shows them all, with a filter per platform. YouTube videos and Shorts come from the channel's public feed at
+build time, so a new one appears after the next deploy. Instagram and LinkedIn posts are added by hand in
+`lib/social-posts.ts`.
+
 ## Placeholders still to fill in
 
 Search the code for `[` and `href="#"`: `[Your Name]`, app store links (`Get the app [link]`), `[iOS · Android]`,

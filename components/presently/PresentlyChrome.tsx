@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import ResponsiveNav from "@/components/ResponsiveNav";
-import { CONTACT_EMAIL, ROUTES } from "@/lib/site";
+import { ROUTES, WHATSAPP_URL } from "@/lib/site";
 import { PR } from "./theme";
 
 // Header and footer shared by the Presently landing page and its privacy policy.
@@ -63,7 +63,7 @@ export function PresentlyFooter({ current }: { current: "app" | "privacy" }) {
           <Link href={ROUTES.home} style={footerLink}>
             All products
           </Link>
-          <a href={`mailto:${CONTACT_EMAIL}`} style={footerLink}>
+          <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" style={footerLink}>
             Contact
           </a>
           <Link href={ROUTES.presentlyPrivacy} aria-current={current === "privacy" ? "page" : undefined} style={footerLink}>
