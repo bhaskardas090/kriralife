@@ -8,11 +8,11 @@ import { presentlyFonts } from "@/lib/fonts";
 import { pageMetadata } from "@/lib/metadata";
 import { CONTACT_EMAIL, ROUTES, SITE_NAME, WEBSITE_REF, absoluteUrl } from "@/lib/site";
 
-// Every statement here should match what the Presently Android app actually does (ai-projects/presently:
-// AndroidManifest.xml, the ads package, DataBackup.kt and shared/rules.md). This is the policy URL for the
-// Google Play listing. When the app starts sending or keeping something new, update this page and LAST_UPDATED
+// Every statement here should match what the Presently apps actually do (ai-projects/presently: AndroidManifest.xml, the
+// ads package, DataBackup.kt and shared/rules.md; for the "iphone" section ios/ and release/ios/app-privacy.md). This is
+// the policy URL for the Google Play and App Store listings. When the app starts sending or keeping something new, update this page and LAST_UPDATED
 // before shipping that version.
-const LAST_UPDATED = { iso: "2026-12-09", label: "December 9, 2026" };
+const LAST_UPDATED = { iso: "2026-12-25", label: "December 25, 2026" };
 
 const title = "Presently Privacy Policy";
 const description =
@@ -63,6 +63,7 @@ const SECTIONS = [
   { id: "choices", title: "Your ad choices" },
   { id: "not-collect", title: "What we don't collect" },
   { id: "permissions", title: "Permissions and why Presently needs them" },
+  { id: "iphone", title: "Presently for iPhone" },
   { id: "sharing", title: "Sharing" },
   { id: "deletion", title: "Keeping and deleting your data" },
   { id: "security", title: "Security" },
@@ -132,7 +133,7 @@ export default function PresentlyPrivacyPage() {
             Privacy <span className="pr-mark">Policy</span>
           </h1>
           <p style={{ margin: "18px 0 0", fontSize: "15px", color: PR.muted }}>
-            Last updated <time dateTime={LAST_UPDATED.iso}>{LAST_UPDATED.label}</time> · Applies to the Presently app for Android.
+            Last updated <time dateTime={LAST_UPDATED.iso}>{LAST_UPDATED.label}</time> · Applies to the Presently app for Android and for iPhone.
           </p>
 
           <nav aria-label="On this page" style={{ marginTop: "36px", padding: "22px 24px", background: PR.surface, border: `1px solid ${PR.line}`, borderRadius: "20px" }}>
@@ -153,6 +154,7 @@ export default function PresentlyPrivacyPage() {
               <li>The only part of Presently that uses the internet is <B>Google AdMob</B>, which supplies the short videos you can choose to watch for more time. AdMob collects some device information to do that, under Google&apos;s policies.</li>
               <li>Presently has no analytics or crash reporting of its own, and we don&apos;t sell or share your data.</li>
               <li>You can export or delete everything from Settings, and uninstalling Presently removes it all.</li>
+              <li>A few things work differently on iPhone. They&apos;re in <a href="#iphone" style={{ color: accent }}>Presently for iPhone</a>.</li>
             </List>
           </Section>
 
@@ -247,6 +249,41 @@ export default function PresentlyPrivacyPage() {
               <li><B>Internet and network state</B> — only for the AdMob videos.</li>
               <li><B>Advertising ID</B> — added by the Google Mobile Ads SDK and used for the videos.</li>
             </List>
+          </Section>
+
+          <Section id="iphone">
+            <P>
+              Presently does the same on iPhone, with Apple&apos;s own tools. The rest of this policy applies there too, apart from what it says about Android itself and the differences below.
+            </P>
+            <H3>The apps you choose</H3>
+            <P>
+              You pick them in Apple&apos;s own picker. Apple gives Presently a code for each one, not its name, and Presently keeps those codes on your iPhone.
+            </P>
+            <H3>Screen time</H3>
+            <P>
+              With your permission, Apple&apos;s Screen Time tells Presently when your chosen apps reach each minute of a session, and Presently adds those minutes up. Apple doesn&apos;t tell Presently which of them you used, or anything you do in them. When a session&apos;s time is up, Presently asks iOS to cover the chosen apps.
+            </P>
+            <H3>Your PIN</H3>
+            <P>
+              Only a salted, one-way hash is kept, made with a key in the iPhone&apos;s Keychain that never leaves that iPhone. <B>Delete all data</B> and resetting your PIN remove that key. If you only uninstall Presently, iOS may keep the key in the Keychain. It&apos;s a random number that says nothing about you or your PIN.
+            </P>
+            <H3>Backups and exports</H3>
+            <P>
+              Presently marks its data to stay out of iCloud and computer backups, so it isn&apos;t copied to a new iPhone. To move it, use <B>Settings › Your data › Export my data</B>. The file has your sessions, tasks, history and settings, and not your PIN or your chosen apps.
+            </P>
+            <H3>The optional videos</H3>
+            <P>
+              Google AdMob collects what&apos;s described above, with these differences. Presently never asks to track you, so iOS gives Google no advertising ID, and there&apos;s none to reset. Presently also turns off personalised ads, Google&apos;s own ID for people who use this app, and location.
+            </P>
+            <P>
+              Google still gets your IP address (which can show roughly where you are), device and app information, how you use the ad, and diagnostics. It may also use a device ID that works only within an app or one developer&apos;s apps, not across other companies&apos; apps.
+            </P>
+            <H3>Permissions</H3>
+            <List>
+              <li><B>Screen Time</B> — needed, to measure and cover your chosen apps.</li>
+              <li><B>Notifications</B> (optional) — for the &quot;Plan tomorrow&quot; reminder, a way to your options from a covered app, and the end of an extension.</li>
+            </List>
+            <P>The timer on the Lock Screen and in the Dynamic Island shows only while a PIN extension runs.</P>
           </Section>
 
           <Section id="sharing">
