@@ -39,6 +39,10 @@ export function PresentlyHeader({ current }: { current: "app" | "privacy" }) {
             <span aria-hidden="true" style={{ width: "8px", height: "8px", borderRadius: "3px", background: PR.leaf }} />
             Presently
           </Link>
+          <Link href={ROUTES.navaras} style={navLink}>
+            <span aria-hidden="true" style={{ width: "8px", height: "8px", borderRadius: "3px", background: "#E89A2C" }} />
+            Navaras
+          </Link>
         </ResponsiveNav>
       </nav>
     </header>
@@ -54,9 +58,13 @@ export function PresentlyFooter({ current }: { current: "app" | "privacy" }) {
           <Link href={ROUTES.codeveda} style={{ color: PR.ink, fontWeight: "700" }}>
             Codeveda
           </Link>
-          {" and "}
+          {", "}
           <Link href={ROUTES.foreverdays} style={{ color: PR.ink, fontWeight: "700" }}>
             ForeverDays
+          </Link>
+          {" and "}
+          <Link href={ROUTES.navaras} style={{ color: PR.ink, fontWeight: "700" }}>
+            Navaras
           </Link>
         </p>
         <nav aria-label="Footer" style={{ display: "flex", flexWrap: "wrap", gap: "0 22px" }}>

@@ -62,6 +62,9 @@ export default function SiteFooter() {
               <li>
                 <Link href={ROUTES.presently} style={footerLink}>Presently</Link>
               </li>
+              <li>
+                <Link href={ROUTES.navaras} style={footerLink}>Navaras</Link>
+              </li>
             </ul>
           </nav>
           <nav aria-label="Studio" style={column}>

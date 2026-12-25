@@ -63,5 +63,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "yearly",
       priority: 0.3,
     },
+    {
+      url: absoluteUrl(ROUTES.navaras),
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.9,
+      images: [
+        absoluteUrl("/images/navaras-home.webp"),
+        absoluteUrl("/images/navaras-metronome.webp"),
+        absoluteUrl("/images/navaras-library.webp"),
+        absoluteUrl("/images/navaras-chapter.webp"),
+        absoluteUrl("/images/navaras-abhyas.webp"),
+      ],
+    },
   ];
 }

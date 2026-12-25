@@ -38,6 +38,10 @@ export function ForeverDaysHeader({ current }: { current: "app" | "privacy" }) {
             <span aria-hidden="true" style={{ width: "8px", height: "8px", borderRadius: "3px", background: "#6CAB4A" }} />
             Presently
           </Link>
+          <Link href={ROUTES.navaras} style={navLink}>
+            <span aria-hidden="true" style={{ width: "8px", height: "8px", borderRadius: "3px", background: "#E89A2C" }} />
+            Navaras
+          </Link>
         </ResponsiveNav>
       </nav>
     </header>
@@ -53,9 +57,13 @@ export function ForeverDaysFooter({ current }: { current: "app" | "privacy" }) {
           <Link href={ROUTES.codeveda} style={{ color: "#1E1A1A", fontWeight: "600" }}>
             Codeveda
           </Link>
-          {" and "}
+          {", "}
           <Link href={ROUTES.presently} style={{ color: "#1E1A1A", fontWeight: "600" }}>
             Presently
+          </Link>
+          {" and "}
+          <Link href={ROUTES.navaras} style={{ color: "#1E1A1A", fontWeight: "600" }}>
+            Navaras
           </Link>
         </p>
         <nav aria-label="Footer" style={{ display: "flex", flexWrap: "wrap", gap: "0 22px" }}>

@@ -5,7 +5,7 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://kriralife.
 export const SITE_NAME = "Kriralife";
 export const SITE_TAGLINE = "Thoughtful software for everyday life";
 export const SITE_DESCRIPTION =
-  "Kriralife is an independent product studio building small, focused apps — Codeveda for learning to code, ForeverDays for remembering the days that matter and Presently for spending less time scrolling.";
+  "Kriralife is an independent product studio building small, focused apps — Codeveda for learning to code, ForeverDays for remembering the days that matter, Presently for scrolling less and Navaras for learning Indian classical dance.";
 export const CONTACT_EMAIL = "kriralife@gmail.com";
 // wa.me needs the country code (91, India) and digits only.
 export const WHATSAPP_URL = "https://wa.me/919101326942";
@@ -19,9 +19,11 @@ export const ROUTES = {
   foreverdaysPrivacy: "/foreverdays/privacy/",
   presently: "/presently/",
   presentlyPrivacy: "/presently/privacy/",
+  navaras: "/navaras/",
 } as const;
 
 export const CODEVEDA_URL = "https://www.codeveda.dev";
+export const NAVARAS_URL = "https://www.navaras.in";
 
 // No country in the App Store link, so Apple opens the visitor's own storefront.
 export const FOREVERDAYS_APP_STORE_URL = "https://apps.apple.com/app/id6824836121";

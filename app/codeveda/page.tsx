@@ -125,6 +125,10 @@ export default function CodevedaPage() {
                 <span aria-hidden="true" style={{ width: "8px", height: "8px", borderRadius: "3px", background: "#8FD06B" }} />
                 Presently
               </Link>
+              <Link href="/navaras/" style={{ display: "inline-flex", alignItems: "center", gap: "8px", minHeight: "44px", padding: "0 14px", borderRadius: "999px", textDecoration: "none", color: "#D6D2EA", fontSize: "15px", fontWeight: "500" }}>
+                <span aria-hidden="true" style={{ width: "8px", height: "8px", borderRadius: "3px", background: "#F2C46D" }} />
+                Navaras
+              </Link>
             </ResponsiveNav>
           </nav>
         </header>
@@ -750,9 +754,13 @@ export default function CodevedaPage() {
                   <Link href="/foreverdays/" style={{ color: "#FFF7EA", fontWeight: "700" }}>
                     ForeverDays
                   </Link>
-                  {" and "}
+                  {", "}
                   <Link href="/presently/" style={{ color: "#FFF7EA", fontWeight: "700" }}>
                     Presently
+                  </Link>
+                  {" and "}
+                  <Link href="/navaras/" style={{ color: "#FFF7EA", fontWeight: "700" }}>
+                    Navaras
                   </Link>
                 </p>
                 <nav aria-label="Footer" style={{ display: "flex", flexWrap: "wrap", gap: "0 22px" }}>

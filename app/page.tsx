@@ -8,7 +8,7 @@ import UpdateCard from "@/components/home/UpdateCard";
 import PresentlyMark from "@/components/presently/PresentlyMark";
 import { homeFonts } from "@/lib/fonts";
 import { pageMetadata } from "@/lib/metadata";
-import { CONTACT_EMAIL, FOREVERDAYS_APP_STORE_URL, FOREVERDAYS_GOOGLE_PLAY_URL, OG_IMAGE, ROUTES, SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, SITE_URL, SOCIAL_LINKS, absoluteUrl, socialLink } from "@/lib/site";
+import { CONTACT_EMAIL, FOREVERDAYS_APP_STORE_URL, FOREVERDAYS_GOOGLE_PLAY_URL, NAVARAS_URL, OG_IMAGE, ROUTES, SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, SITE_URL, SOCIAL_LINKS, absoluteUrl, socialLink } from "@/lib/site";
 import { getUpdates } from "@/lib/updates";
 
 const title = `${SITE_NAME} — ${SITE_TAGLINE}`;
@@ -41,6 +41,7 @@ const jsonLd = {
         { "@type": "WebApplication", "@id": `${SITE_URL}/codeveda/#app`, name: "Codeveda", url: absoluteUrl(ROUTES.codeveda) },
         { "@type": "MobileApplication", "@id": `${SITE_URL}/foreverdays/#app`, name: "ForeverDays", url: absoluteUrl(ROUTES.foreverdays) },
         { "@type": "MobileApplication", "@id": `${SITE_URL}/presently/#app`, name: "Presently", url: absoluteUrl(ROUTES.presently) },
+        { "@type": "WebApplication", "@id": `${SITE_URL}/navaras/#app`, name: "Navaras", url: absoluteUrl(ROUTES.navaras) },
       ],
     },
     {
@@ -70,6 +71,7 @@ const jsonLd = {
         { "@type": "ListItem", position: 1, name: "Codeveda", url: absoluteUrl(ROUTES.codeveda) },
         { "@type": "ListItem", position: 2, name: "ForeverDays", url: absoluteUrl(ROUTES.foreverdays) },
         { "@type": "ListItem", position: 3, name: "Presently", url: absoluteUrl(ROUTES.presently) },
+        { "@type": "ListItem", position: 4, name: "Navaras", url: absoluteUrl(ROUTES.navaras) },
       ],
     },
   ],
@@ -122,7 +124,7 @@ export default async function HomePage() {
                 <ul className="kl-in" aria-label="Kriralife at a glance" style={{ animationDelay: "340ms", margin: "34px 0 0", padding: "0", listStyle: "none", display: "flex", flexWrap: "wrap", gap: "10px 22px", fontSize: "15px", fontWeight: "700", color: "#3B4A63" }}>
                   <li style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}>
                     <span aria-hidden="true" style={{ width: "10px", height: "10px", borderRadius: "999px", background: "#1BA982" }} />
-                    2 products live
+                    3 products live
                   </li>
                   <li style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}>
                     <span aria-hidden="true" style={{ width: "10px", height: "10px", borderRadius: "999px", background: "#0780F0" }} />
@@ -140,7 +142,7 @@ export default async function HomePage() {
                   <span aria-hidden="true" className="kl-float-sm" style={{ position: "absolute", right: "16%", top: "54px", zIndex: "0", width: "52px", height: "52px", borderRadius: "999px", background: "#FEAE33" }} />
                   <p style={{ position: "absolute", left: "4%", top: "0", zIndex: "5", margin: "0", display: "inline-flex", alignItems: "center", gap: "10px", padding: "8px 14px", borderRadius: "999px", background: "#FFFFFF", border: "1px solid #E3ECE8", boxShadow: "0 10px 24px rgba(27,42,68,0.08)", fontSize: "12px", fontWeight: "800", letterSpacing: "0.08em", textTransform: "uppercase", color: "#3B4A63" }}>
                     <span aria-hidden="true" className="kl-pulse" style={{ width: "8px", height: "8px", borderRadius: "999px", background: "#1BA982" }} />
-                    Now shipping · 2 products
+                    Now shipping · 3 products
                   </p>
                   <svg className="kl-spin" viewBox="0 0 24 24" fill="#0780F0" aria-hidden="true" style={{ position: "absolute", right: "4%", top: "20px", width: "28px", height: "28px" }}>
                     <path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z" />
@@ -255,12 +257,19 @@ export default async function HomePage() {
                     <img src="/images/foreverdays-icon.webp" alt="" width="34" height="34" style={{ display: "block", flex: "none", width: "34px", height: "34px", borderRadius: "9px" }} loading="lazy" decoding="async" />
                     ForeverDays
                   </Link>
-                  {" for remembering the people you love, and "}
+                  {" for remembering the people you love, "}
                   <Link href="/presently/" style={{ display: "inline-flex", alignItems: "center", gap: "10px", verticalAlign: "0.14em", padding: "6px 16px 6px 6px", borderRadius: "999px", background: "#F7F3EA", border: "1px solid #E3DCCD", color: "#1D2321", textDecoration: "none", fontFamily: "var(--font-nunito), sans-serif", fontSize: "0.44em", fontWeight: "900", letterSpacing: "-0.02em", lineHeight: "1" }}>
                     <PresentlyMark id="home-pill-presently" size={34} style={{ flex: "none", borderRadius: "9px" }} />
                     Presently
                   </Link>
-                  {" for scrolling less."}
+                  {" for scrolling less, and "}
+                  <Link href="/navaras/" style={{ display: "inline-flex", alignItems: "center", gap: "10px", verticalAlign: "0.14em", padding: "6px 16px 6px 6px", borderRadius: "999px", background: "#5E1A26", color: "#FFF6E2", textDecoration: "none", fontFamily: "var(--font-eczar), Georgia, serif", fontSize: "0.46em", fontWeight: "700", letterSpacing: "0", lineHeight: "1" }}>
+                    <span aria-hidden="true" style={{ width: "34px", height: "34px", flex: "none", borderRadius: "999px", background: "#FFFBF3", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                      <img src="/images/navaras-icon.webp" alt="" width="26" height="26" style={{ display: "block", width: "26px", height: "26px" }} loading="lazy" decoding="async" />
+                    </span>
+                    Navaras
+                  </Link>
+                  {" for learning classical dance."}
                 </p>
                 <ul aria-label="Kinds of products" style={{ margin: "36px 0 0", padding: "0", listStyle: "none", display: "flex", flexWrap: "wrap", gap: "10px" }}>
                   <li style={{ display: "inline-flex", alignItems: "center", gap: "8px", padding: "10px 16px", borderRadius: "999px", background: "#E8F1FC", fontSize: "15px", fontWeight: "700", color: "#1B2A44" }}>
@@ -301,11 +310,11 @@ export default async function HomePage() {
                     The products
                   </p>
                   <h2 style={{ margin: "14px 0 0", fontFamily: "var(--font-nunito), var(--font-nunito-sans), sans-serif", fontWeight: "900", fontSize: "clamp(34px, 4.4vw, 58px)", lineHeight: "1.04", letterSpacing: "-0.03em", color: "#1B2A44" }}>
-                    Three products, three personalities.
+                    Four products, four personalities.
                   </h2>
                 </div>
                 <p style={{ flex: "0 1 420px", margin: "0", fontSize: "17px", lineHeight: "1.6", color: "#51607A" }}>
-                  Each one is designed around the people who use it — a playful school for learning to code, a calm little app for the days that matter, and a gentle nudge to put the phone down. Open any of them for the full story.
+                  Each one is designed around the people who use it — a playful school for learning to code, a calm little app for the days that matter, a gentle nudge to put the phone down, and a home for Indian classical dance. Open any of them for the full story.
                 </p>
               </div>
               <article className="kl-reveal" style={{ display: "flex", flexWrap: "wrap", backgroundColor: "#15123A", backgroundImage: "radial-gradient(rgba(255,247,234,0.09) 1.2px, transparent 1.6px)", backgroundSize: "26px 26px", color: "#FFF7EA", border: "2px solid #0A0820", borderRadius: "28px", boxShadow: "8px 8px 0 #7B5CFF", overflow: "hidden", fontFamily: "var(--font-bricolage), system-ui, sans-serif" }}>
@@ -595,6 +604,64 @@ export default async function HomePage() {
                           That&apos;s okay — here are your options.
                         </span>
                       </span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              <article className="kl-reveal" style={{ position: "relative", marginTop: "40px", display: "flex", flexDirection: "row-reverse", flexWrap: "wrap", background: "#5E1A26", color: "#FFF6E2", border: "1px solid #4A131D", borderRadius: "28px", overflow: "hidden", fontFamily: "var(--font-mukta), system-ui, sans-serif" }}>
+                <div style={{ flex: "1 1 440px", minWidth: "0", padding: "clamp(28px, 4vw, 56px)", display: "flex", flexDirection: "column", justifyContent: "center", gap: "22px" }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
+                    <span style={{ width: "56px", height: "56px", flex: "none", borderRadius: "14px", background: "#FFFBF3", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                      <img src="/images/navaras-icon.webp" alt="" width="44" height="44" style={{ display: "block", width: "44px", height: "44px" }} loading="lazy" decoding="async" />
+                    </span>
+                    <div style={{ display: "flex", flexDirection: "column", gap: "3px" }}>
+                      <h3 style={{ margin: "0", fontFamily: "var(--font-eczar), Georgia, serif", fontWeight: "700", fontSize: "30px", lineHeight: "1.1" }}>
+                        Navaras
+                      </h3>
+                      <span style={{ fontSize: "15px", color: "#F2C46D" }}>
+                        Indian classical dance, taught simply.
+                      </span>
+                    </div>
+                  </div>
+                  <p style={{ margin: "6px 0 0", fontFamily: "var(--font-eczar), Georgia, serif", fontWeight: "700", fontSize: "clamp(38px, 4.2vw, 58px)", lineHeight: "1.08", letterSpacing: "-0.015em" }}>
+                    {"Learn the theory. "}
+                    <span style={{ color: "#F2C46D" }}>
+                      Keep the tala.
+                    </span>
+                  </p>
+                  <p style={{ margin: "0", maxWidth: "480px", fontSize: "18px", lineHeight: "1.6", color: "#F3DCCB" }}>
+                    The Natyashastra explained one concept at a time, with a metronome for Hindustani and Carnatic talas, on real tabla and mridangam.
+                  </p>
+                  <ul style={{ margin: "0", padding: "0", listStyle: "none", display: "flex", flexDirection: "column", gap: "12px", fontSize: "17px", lineHeight: "1.45" }}>
+                    {["79 chapters on rasa, mudras, abhinaya and more, free to read", "Hindustani and Carnatic talas, with each clap and wave shown", "Abhyas, a private journal for your daily practice"].map((item) => (
+                      <li key={item} style={{ display: "flex", alignItems: "flex-start", gap: "10px" }}>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F2C46D" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flex: "none", marginTop: "2px" }}>
+                          <path d="M5 12.5l4.5 4.5L19 7.5" />
+                        </svg>
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: "12px", marginTop: "4px" }}>
+                    <Link href="/navaras/" style={{ display: "inline-flex", alignItems: "center", gap: "8px", minHeight: "52px", padding: "0 24px", borderRadius: "999px", background: "#E89A2C", color: "#3B1D12", textDecoration: "none", fontWeight: "700", fontSize: "17px" }}>
+                      Explore Navaras
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <path d="M5 12h14M13 6l6 6-6 6" />
+                      </svg>
+                    </Link>
+                    <a href={NAVARAS_URL} style={{ display: "inline-flex", alignItems: "center", minHeight: "52px", padding: "0 22px", borderRadius: "999px", border: "1.5px solid rgba(255,246,226,0.5)", color: "#FFF6E2", textDecoration: "none", fontWeight: "700", fontSize: "17px" }}>
+                      Visit navaras.in
+                    </a>
+                  </div>
+                </div>
+                <div style={{ position: "relative", flex: "1 1 460px", minWidth: "0", background: "#4A131D", padding: "clamp(28px, 4vw, 56px) clamp(16px, 3vw, 40px)", display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden" }}>
+                  <img src="/images/navaras-mandala.svg" alt="" width="620" height="620" style={{ position: "absolute", left: "50%", top: "50%", width: "620px", height: "620px", maxWidth: "none", transform: "translate(-50%, -50%)", opacity: "0.16" }} loading="lazy" decoding="async" />
+                  <div style={{ position: "relative", width: "100%", maxWidth: "460px", height: "600px" }}>
+                    <div className="kl-float" style={{ animationDuration: "9s", animationDelay: "-3s", position: "absolute", right: "0", top: "84px", width: "220px", maxWidth: "58%", padding: "8px", borderRadius: "38px", background: "#2B0D13", boxShadow: "0 28px 56px rgba(20,4,8,0.35)", transform: "rotate(6deg)" }}>
+                      <img src="/images/navaras-library.webp" alt="Navaras Natyashastra Hub library, with sections, chapters and quizzes" style={{ display: "block", width: "100%", height: "auto", borderRadius: "31px" }} width="920" height="1840" loading="lazy" decoding="async" />
+                    </div>
+                    <div className="kl-float" style={{ animationDuration: "8s", position: "absolute", left: "2%", top: "0", zIndex: "2", width: "268px", maxWidth: "72%", padding: "9px", borderRadius: "46px", background: "#2B0D13", boxShadow: "0 36px 72px rgba(20,4,8,0.45)" }}>
+                      <img src="/images/navaras-metronome.webp" alt="Navaras tala metronome on Teentaal, with a pair of hands showing the clap on beat 1 of 16" style={{ display: "block", width: "100%", height: "auto", borderRadius: "38px" }} width="920" height="1840" loading="lazy" decoding="async" />
                     </div>
                   </div>
                 </div>
