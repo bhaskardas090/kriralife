@@ -579,16 +579,16 @@ export default async function HomePage() {
                     </Link>
                   </div>
                   <p style={{ margin: "0", fontSize: "14px", color: "#56605C" }}>
-                    For Android · Coming soon to Google Play
+                    For iPhone and Android · Coming soon
                   </p>
                 </div>
                 <div style={{ flex: "1 1 460px", minWidth: "0", background: "#EFEADF", padding: "clamp(28px, 4vw, 56px) clamp(16px, 3vw, 40px)", display: "flex", alignItems: "center", justifyContent: "center" }}>
                   <div style={{ position: "relative", width: "100%", maxWidth: "460px", height: "600px" }}>
                     <div className="kl-float" style={{ animationDuration: "9s", animationDelay: "-3s", position: "absolute", left: "0", top: "64px", width: "220px", maxWidth: "58%", padding: "8px", borderRadius: "38px", background: "#1F2826", boxShadow: "0 28px 56px rgba(40,60,50,0.18)", transform: "rotate(-6deg)" }}>
-                      <img src="/images/presently-over-limit.webp" alt="Presently over-limit screen: You're 11 min past your Afternoon limit, with options to watch a video, extend with PIN or go back to your tasks" style={{ display: "block", width: "100%", height: "auto", borderRadius: "31px" }} width="920" height="1840" loading="lazy" decoding="async" />
+                      <img src="/images/presently-over-limit.webp" alt="Presently over-limit screen: You're 11 min past your Afternoon limit, with options to watch a video, extend with PIN or close" style={{ display: "block", width: "100%", height: "auto", borderRadius: "31px" }} width="920" height="1999" loading="lazy" decoding="async" />
                     </div>
                     <div className="kl-float" style={{ animationDuration: "8s", position: "absolute", right: "2%", top: "0", zIndex: "2", width: "268px", maxWidth: "72%", padding: "9px", borderRadius: "46px", background: "#1F2826", boxShadow: "0 36px 72px rgba(40,60,50,0.24)" }}>
-                      <img src="/images/presently-home.webp" alt="Presently Home: the companion is very happy with a score of 98 out of 100" style={{ display: "block", width: "100%", height: "auto", borderRadius: "38px" }} width="920" height="1840" loading="lazy" decoding="async" />
+                      <img src="/images/presently-home.webp" alt="Presently Home: the companion is happy with a score of 89 out of 100" style={{ display: "block", width: "100%", height: "auto", borderRadius: "38px" }} width="920" height="1999" loading="lazy" decoding="async" />
                     </div>
                     <div className="kl-float-sm" style={{ animationDelay: "-2s", position: "absolute", left: "0", bottom: "22px", zIndex: "3", width: "280px", maxWidth: "86%", padding: "14px 16px", borderRadius: "22px", background: "#FFFCF6", boxShadow: "0 18px 44px rgba(40,60,50,0.16)", display: "flex", alignItems: "flex-start", gap: "12px" }}>
                       <span aria-hidden="true" style={{ width: "40px", height: "40px", flex: "none", borderRadius: "12px", background: "#F6E2CD", color: "#8A4E22", display: "flex", alignItems: "center", justifyContent: "center" }}>

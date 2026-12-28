@@ -52,9 +52,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
         absoluteUrl("/images/presently-home.webp"),
         absoluteUrl("/images/presently-over-limit.webp"),
         absoluteUrl("/images/presently-stats-week.webp"),
-        absoluteUrl("/images/presently-tasks.webp"),
+        absoluteUrl("/images/presently-focus.webp"),
         absoluteUrl("/images/presently-stats-month.webp"),
-        absoluteUrl("/images/presently-settings.webp"),
+        absoluteUrl("/images/presently-journal.webp"),
       ],
     },
     {

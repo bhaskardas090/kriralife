@@ -11,8 +11,9 @@ import { presentlyFonts } from "@/lib/fonts";
 import { pageMetadata } from "@/lib/metadata";
 import { CONTACT_EMAIL, ORG_REF, ROUTES, SITE_NAME, WEBSITE_REF, absoluteUrl } from "@/lib/site";
 
-// Every claim here should match what the Presently Android app does (ai-projects/presently, shared/rules.md).
-// The app isn't on Google Play yet: when it is, swap the early-access email for the store link.
+// Every claim here should match what the Presently apps for Android and iPhone do (ai-projects/presently, shared/rules.md).
+// The app isn't in the stores yet: when it is, swap the early-access email for the store links. The pictures are the app's
+// own screens, from design/store/captures there.
 
 const title = "Presently — Screen time limits for the apps that pull you in";
 const description =
@@ -23,7 +24,7 @@ export const metadata: Metadata = pageMetadata({
   title,
   socialTitle: `${title} | ${SITE_NAME}`,
   description,
-  keywords: ["Presently", "screen time app", "app time limits", "stop doomscrolling", "digital wellbeing", "app blocker for Android", "mindful phone use", "focus app"],
+  keywords: ["Presently", "screen time app", "app time limits", "stop doomscrolling", "digital wellbeing", "app blocker for iPhone", "app blocker for Android", "mindful phone use", "focus app"],
 });
 
 export const viewport: Viewport = { themeColor: PR.bg };
@@ -42,19 +43,21 @@ const jsonLd = {
       url: pageUrl,
       description,
       applicationCategory: "LifestyleApplication",
-      operatingSystem: "Android",
+      operatingSystem: "Android, iOS",
       screenshot: [
         absoluteUrl("/images/presently-home.webp"),
         absoluteUrl("/images/presently-over-limit.webp"),
         absoluteUrl("/images/presently-stats-week.webp"),
-        absoluteUrl("/images/presently-tasks.webp"),
+        absoluteUrl("/images/presently-focus.webp"),
+        absoluteUrl("/images/presently-journal.webp"),
       ],
       featureList: [
         "Time limits for chosen apps in three daily sessions",
         "A calm block screen when a session's time runs out",
         "More time only at a cost: short videos or a PIN extension",
         "A companion that shows a daily score and mood",
-        "Optional daily tasks",
+        "Focus with every other app closed, with calm sounds",
+        "A journal of what you got done",
         "Day, week and month stats",
         "No account; usage stays on the phone",
       ],
@@ -118,12 +121,12 @@ const PROMISES = [
   },
   {
     title: "Nothing uploaded",
-    body: "Your apps, screen time, tasks and scores never leave your phone.",
+    body: "Your apps, screen time, sessions and scores never leave your phone.",
     icon: <path d="M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM11 18h2" />,
   },
   {
     title: "Ads only when you ask",
-    body: "The only ads are the short videos you choose to watch for more time. They never receive your usage data.",
+    body: "The only ads are the short videos you choose to watch, for more time or a new companion. They never receive your usage data.",
     icon: <path d="M3 5h18v14H3zM10 9.5v5l4-2.5z" />,
   },
   {
@@ -169,16 +172,16 @@ export default function PresentlyPage() {
                 </a>
               </div>
               <p className="kl-in" style={{ animationDelay: "340ms", margin: "22px 0 0", fontSize: "14px", color: PR.muted }}>
-                For Android · Coming soon to Google Play
+                For iPhone and Android · Coming soon
               </p>
             </div>
             <div style={{ flex: "1 1 480px", minWidth: "0", display: "flex", justifyContent: "center" }}>
               <div style={{ position: "relative", width: "100%", maxWidth: "520px", height: "640px" }}>
                 <div className="kl-float" style={{ ...phone, animationDuration: "9s", animationDelay: "-3s", position: "absolute", left: "0", top: "70px", width: "236px", maxWidth: "62%", borderRadius: "40px", boxShadow: "0 30px 60px rgba(40,60,50,0.18)", transform: "rotate(-7deg)" }}>
-                  <img src="/images/presently-over-limit.webp" alt="Presently's over-limit screen: You're 11 min past your Afternoon limit, with options to watch a video, extend with PIN or go back to your tasks" style={{ ...shot, borderRadius: "33px" }} width="920" height="1840" decoding="async" />
+                  <img src="/images/presently-over-limit.webp" alt="Presently's over-limit screen: You're 11 min past your Afternoon limit, with options to watch a video, extend with PIN or close" style={{ ...shot, borderRadius: "33px" }} width="920" height="1999" decoding="async" />
                 </div>
                 <div className="kl-float" style={{ ...phone, animationDuration: "8s", position: "absolute", right: "2%", top: "0", zIndex: "2", width: "290px", maxWidth: "78%", padding: "9px", borderRadius: "48px", boxShadow: "0 40px 80px rgba(40,60,50,0.25)" }}>
-                  <img src="/images/presently-home.webp" alt="Presently Home: the companion is very happy with a score of 98 out of 100, and today's sessions below" style={{ ...shot, borderRadius: "40px" }} width="920" height="1840" fetchPriority="high" decoding="async" />
+                  <img src="/images/presently-home.webp" alt="Presently Home: the companion is happy with a score of 89 out of 100, and today's sessions below" style={{ ...shot, borderRadius: "40px" }} width="920" height="1999" fetchPriority="high" decoding="async" />
                 </div>
                 <div className="kl-float-sm" style={{ animationDelay: "-2s", position: "absolute", left: "0", bottom: "28px", zIndex: "3", width: "290px", maxWidth: "86%", padding: "14px 16px", borderRadius: "22px", background: PR.surface, boxShadow: "0 18px 44px rgba(40,60,50,0.16)", display: "flex", alignItems: "flex-start", gap: "12px" }}>
                   <span aria-hidden="true" style={{ width: "40px", height: "40px", flex: "none", borderRadius: "12px", background: PR.morning, color: PR.warm, display: "flex", alignItems: "center", justifyContent: "center" }}>
@@ -256,12 +259,12 @@ export default function PresentlyPage() {
                   <span className="pr-mark">never a trap.</span>
                 </h2>
                 <p style={lead}>
-                  When a session&apos;s time runs out, Presently opens its own calm screen over the app. You can still keep going — but every way to keep going has a real cost.
+                  When a session&apos;s time runs out, Presently calmly covers the apps you chose. You can still keep going — but every way to keep going has a real cost.
                 </p>
                 <ul style={{ margin: "28px 0 0", padding: "0", listStyle: "none", display: "flex", flexDirection: "column", gap: "14px", fontSize: "16px", lineHeight: "1.5" }}>
                   <Check>Watch a short video for 5 more minutes. The next 5 take two videos, then three.</Check>
-                  <Check>Extend with your PIN when it really matters. It costs 10 points, three times a day at most.</Check>
-                  <Check>Or close the app and get back to your tasks.</Check>
+                  <Check>Extend with your PIN when it really matters. It costs half a point a minute, once a day.</Check>
+                  <Check>Or close the app and get back to your day.</Check>
                   <Check>It never locks you out. There&apos;s always a way through.</Check>
                 </ul>
                 <p style={{ ...tryIt, marginTop: "26px" }}>Go on — try to keep scrolling.</p>
@@ -279,6 +282,9 @@ export default function PresentlyPage() {
               <p style={lead}>
                 A sprout keeps you company on Home. It turns your day into a score out of 100 and a mood to match — glowing when you stay within your time, tired or sad when the day goes far over. It states the facts and never shames you.
               </p>
+              <p style={{ ...lead, marginTop: "14px" }}>
+                Rather have a fox, a cat, a panda or a bunny? Three short videos bring one along for a week.
+              </p>
               <ul aria-label="Moods and the scores they come from" style={{ margin: "26px 0 0", padding: "0", listStyle: "none", display: "flex", flexWrap: "wrap", gap: "8px" }}>
                 {MOODS.map((m) => (
                   <li key={m.mood} style={{ display: "inline-flex", alignItems: "baseline", gap: "8px", minHeight: "38px", padding: "8px 14px", borderRadius: "999px", background: m.bg, color: m.ink, fontSize: "15px" }}>
@@ -293,7 +299,7 @@ export default function PresentlyPage() {
             </div>
             <div style={{ flex: "1 1 420px", minWidth: "0", display: "flex", justifyContent: "center" }}>
               <div className="kl-float" style={{ ...phone, animationDuration: "8s", width: "300px", maxWidth: "86%", padding: "9px", borderRadius: "48px", boxShadow: "0 40px 80px rgba(40,60,50,0.22)", transform: "rotate(2deg)" }}>
-                <img src="/images/presently-stats-week.webp" alt="Presently Stats, Week view: average score 98, up 10 — better than last week, 21 min less in your apps each day — with a day-by-day chart" style={{ ...shot, borderRadius: "40px" }} width="920" height="1840" loading="lazy" decoding="async" />
+                <img src="/images/presently-stats-week.webp" alt="Presently Stats, Week view: average score 92, up 10, better than last week, with 1 h 12 min of screen time a day, a day-by-day chart and the most used apps" style={{ ...shot, borderRadius: "40px" }} width="920" height="1999" loading="lazy" decoding="async" />
               </div>
             </div>
           </section>
@@ -311,13 +317,13 @@ export default function PresentlyPage() {
               </div>
               <div style={{ marginTop: "52px", display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "40px 32px" }}>
                 {[
-                  { src: "/images/presently-tasks.webp", alt: "Presently Tasks: 3 of 6 tasks done today, with must-dos and a task list", title: "Tasks, if you want them", body: "Plan the day and tick things off. While Tasks is on, it's half your score.", delay: "0s" },
-                  { src: "/images/presently-stats-month.webp", alt: "Presently Stats, Month view: a November calendar with each day's score, and an average of 83", title: "A month at a glance", body: "Every day's score on one calendar, compared fairly with last month.", delay: "-2.7s" },
-                  { src: "/images/presently-settings.webp", alt: "Presently Settings: selected apps, the three sessions with their allowances, daily tasks and PIN", title: "Yours to adjust", body: "Change an allowance, turn a session off or set your PIN any time.", delay: "-5.3s" },
+                  { src: "/images/presently-focus.webp", alt: "Presently Focus: 25 minutes left, with the companion reading by a lake at dusk", title: "Focus, all else closed", body: "Your other apps stay closed until you're done, with rain, waves or soft music if you like.", delay: "0s" },
+                  { src: "/images/presently-journal.webp", alt: "Presently Journal: 2 h 35 min focused in the last 7 days, a calendar, and what got done in each focus", title: "What you got done", body: "Write or say what you finished after a focus. A calendar brings back any day.", delay: "-5.3s" },
+                  { src: "/images/presently-stats-month.webp", alt: "Presently Stats, Month view: a December calendar with each day's score, and an average of 76", title: "A month at a glance", body: "Every day's score on one calendar, compared fairly with last month.", delay: "-2.7s" },
                 ].map((f) => (
                   <figure key={f.src} className="kl-reveal" style={{ margin: "0", flex: "0 1 300px", minWidth: "0", display: "flex", flexDirection: "column", alignItems: "center", gap: "22px" }}>
                     <div className="kl-float" style={{ ...phone, animationDuration: "8s", animationDelay: f.delay, width: "100%", maxWidth: "280px", boxShadow: "0 30px 60px rgba(40,60,50,0.18)" }}>
-                      <img src={f.src} alt={f.alt} style={shot} width="920" height="1840" loading="lazy" decoding="async" />
+                      <img src={f.src} alt={f.alt} style={shot} width="920" height="1999" loading="lazy" decoding="async" />
                     </div>
                     <figcaption style={{ textAlign: "center" }}>
                       <span style={{ display: "block", fontFamily: HEADING_FONT, fontSize: "24px", fontWeight: "800" }}>{f.title}</span>
@@ -366,7 +372,7 @@ export default function PresentlyPage() {
                 <span className="pr-mark">back.</span>
               </h2>
               <p style={{ margin: "18px 0 0", maxWidth: "480px", fontSize: "18px", lineHeight: "1.6", color: PR.muted }}>
-                Presently is coming to Google Play. Want to try it before then? Ask for early access.
+                Presently is coming to the App Store and Google Play. Want to try it before then? Ask for early access.
               </p>
               <div style={{ marginTop: "32px", display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "12px" }}>
                 <a href={EARLY_ACCESS} style={{ display: "inline-flex", alignItems: "center", gap: "8px", minHeight: "56px", padding: "0 28px", borderRadius: "999px", background: PR.primary, color: "#FFFFFF", textDecoration: "none", fontWeight: "700", fontSize: "17px", boxShadow: "0 10px 24px rgba(63,111,104,0.25)" }}>
@@ -377,7 +383,7 @@ export default function PresentlyPage() {
                 </a>
               </div>
               <p style={{ margin: "18px 0 0", fontSize: "14px", color: PR.muted }}>
-                For Android · Free, with optional short videos for extra time
+                For iPhone and Android · Free, with short videos only if you choose them
               </p>
             </div>
           </section>
