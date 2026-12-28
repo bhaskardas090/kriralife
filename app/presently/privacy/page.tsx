@@ -12,7 +12,7 @@ import { CONTACT_EMAIL, ROUTES, SITE_NAME, WEBSITE_REF, absoluteUrl } from "@/li
 // ads package, DataBackup.kt and shared/rules.md; for the "iphone" section ios/ and release/ios/app-privacy.md). This is
 // the policy URL for the Google Play and App Store listings. When the app starts sending or keeping something new, update this page and LAST_UPDATED
 // before shipping that version.
-const LAST_UPDATED = { iso: "2026-12-25", label: "December 25, 2026" };
+const LAST_UPDATED = { iso: "2026-12-28", label: "December 28, 2026" };
 
 const title = "Presently Privacy Policy";
 const description =
@@ -150,8 +150,9 @@ export default function PresentlyPrivacyPage() {
           <Section id="summary">
             <List>
               <li>Presently works entirely on your phone. There&apos;s no account, no login and no cloud.</li>
-              <li>Your selected apps, screen time, sessions, tasks, scores and PIN stay on your phone. Presently never sends them to us or to anyone else.</li>
-              <li>The only part of Presently that uses the internet is <B>Google AdMob</B>, which supplies the short videos you can choose to watch for more time. AdMob collects some device information to do that, under Google&apos;s policies.</li>
+              <li>Your selected apps, screen time, sessions, focus times, journal, scores and PIN stay on your phone. Presently never sends them to us or to advertisers.</li>
+              <li>Presently uses the internet for one thing: <B>Google AdMob</B>, which supplies the short videos you can choose to watch, for more time or to unlock an animal companion for a week. AdMob collects some device information to do that, under Google&apos;s policies.</li>
+              <li>The camera and the microphone are optional: for a time-lapse of a focus, and for speaking into the journal. If your phone can&apos;t turn speech into text itself, its own speech service does it and may use the internet.</li>
               <li>Presently has no analytics or crash reporting of its own, and we don&apos;t sell or share your data.</li>
               <li>You can export or delete everything from Settings, and uninstalling Presently removes it all.</li>
               <li>A few things work differently on iPhone. They&apos;re in <a href="#iphone" style={{ color: accent }}>Presently for iPhone</a>.</li>
@@ -180,9 +181,12 @@ export default function PresentlyPrivacyPage() {
             <H3>What you set up and do in the app</H3>
             <List>
               <li><B>Sessions</B> — your Morning, Afternoon and Evening allowances and which sessions are on.</li>
-              <li><B>Tasks</B> — if you turn Tasks on: the tasks and must-dos you add and which ones you tick.</li>
-              <li><B>History</B> — each day&apos;s screen time per session, score and mood, and the extra time you took: videos watched, and PIN extensions with their length and the reason you picked (Work, Study, Someone needs me or Other).</li>
-              <li><B>Settings</B> — appearance, motion, reminder times and similar choices, plus which of your phone&apos;s battery and background settings screens you&apos;ve opened from Presently.</li>
+              <li><B>Focus</B> — each focus you do: when, for how long, whether it ended early, and how often you went to a closed app.</li>
+              <li><B>Journal</B> — what you write or say in it, as text.</li>
+              <li><B>Time-lapses</B> — if you turn them on: a short, silent video of a focus. It stays inside Presently, and not in your phone&apos;s photos, unless you share it.</li>
+              <li><B>Tasks</B> — only in Android versions that still have them, and if you turn them on: the tasks and must-dos you add and which ones you tick.</li>
+              <li><B>History</B> — each day&apos;s screen time per session and, on Android, per selected app, your score and mood, and the extra time you took: videos watched, and PIN extensions with their length and the reason you picked (Work, Study, Someone needs me or Other).</li>
+              <li><B>Settings</B> — appearance, motion and similar choices, which animal companions you&apos;ve unlocked, and which of your phone&apos;s battery and background settings screens you&apos;ve opened from Presently.</li>
             </List>
             <H3>Your PIN</H3>
             <P>
@@ -190,16 +194,16 @@ export default function PresentlyPrivacyPage() {
             </P>
             <H3>Backups and exports</H3>
             <P>
-              Android&apos;s cloud backup and device-to-device transfer are turned off for Presently, so none of this is copied to Google Drive or to a new phone. To move your data, use <B>Settings › Your data › Export my data</B>: it creates a file (JSON) with everything above except your PIN and hands it to Android&apos;s share sheet. Where that file goes is up to you. <B>Import data</B> reads an exported file you choose and replaces what&apos;s on the phone.
+              Android&apos;s cloud backup and device-to-device transfer are turned off for Presently, so none of this is copied to Google Drive or to a new phone. To move your data, use <B>Settings › Your data › Export my data</B>: it creates a file (JSON) with everything above except your PIN, your time-lapses and your unlocked companions, and hands it to Android&apos;s share sheet. Where that file goes is up to you. <B>Import data</B> reads an exported file you choose and replaces what&apos;s on the phone.
             </P>
           </Section>
 
           <Section id="ads">
             <P>
-              Presently shows ads in one place only: the short videos you can choose to watch for more time when a session runs out. They&apos;re rewarded ads from <B>Google AdMob</B>, built into the app through the Google Mobile Ads SDK. You never have to watch one — extending with your PIN or closing the app never shows an ad.
+              Presently shows ads only as short videos you choose to watch: for more time when a session runs out, or in <B>Settings › Avatar</B>, to unlock an animal companion for a week. They&apos;re rewarded ads from <B>Google AdMob</B>, built into the app through the Google Mobile Ads SDK. You never have to watch one — extending with your PIN or closing the app never shows an ad.
             </P>
             <P>
-              Google&apos;s consent tool contacts Google when the app opens. Presently also asks AdMob for a video ahead of time — when a session has 5 minutes or less left, or when its over-limit screen opens — so one is ready if you choose to watch. When it loads or shows a video, the Google Mobile Ads SDK collects, under Google&apos;s policies:
+              Google&apos;s consent tool contacts Google when the app opens. Presently also asks AdMob for a video ahead of time — when a session has 5 minutes or less left, when its over-limit screen opens, or when you open an animal companion you haven&apos;t unlocked — so one is ready if you choose to watch. When it loads or shows a video, the Google Mobile Ads SDK collects, under Google&apos;s policies:
             </P>
             <List>
               <li>your device&apos;s <B>advertising ID</B>;</li>
@@ -208,7 +212,7 @@ export default function PresentlyPrivacyPage() {
               <li>how you <B>interact with the ad</B>, such as whether it played to the end, and <B>diagnostics</B> about how ads load and perform.</li>
             </List>
             <P>
-              Google uses this to deliver and measure the ads, to prevent fraud and, where you allow it, to personalise ads. Presently never passes anything about your apps, screen time, sessions, tasks, score or PIN to AdMob: every ad request is a plain one. Presently also removes the Android permissions that would let the ads use Android&apos;s ad topics and ad attribution features, and limits ads to Google&apos;s PG content rating.
+              Google uses this to deliver and measure the ads, to prevent fraud and, where you allow it, to personalise ads. Presently never passes anything about your apps, screen time, sessions, focus times, journal, tasks, score or PIN to AdMob: every ad request is a plain one. Presently also removes the Android permissions that would let the ads use Android&apos;s ad topics and ad attribution features, and limits ads to Google&apos;s PG content rating.
             </P>
             <P>
               Read <Ext href="https://policies.google.com/technologies/partner-sites">how Google uses information from apps that use its services</Ext> and <Ext href="https://policies.google.com/privacy">Google&apos;s Privacy Policy</Ext>.
@@ -218,7 +222,7 @@ export default function PresentlyPrivacyPage() {
           <Section id="choices">
             <List>
               <li>
-                <B>Consent.</B> Where the law requires it — for example in the European Economic Area, the UK and Switzerland — Presently asks for your consent through Google&apos;s consent tool before any ad loads. You can change your answer any time in <B>Settings › Privacy › Ad privacy choices</B>.
+                <B>Consent.</B> Where the law requires it — for example in the European Economic Area, the UK and Switzerland — Presently asks for your consent through Google&apos;s consent tool before any ad loads. You can change your answer any time in <B>Settings › Ad privacy choices</B>.
               </li>
               <li>
                 <B>Advertising ID.</B> You can reset or delete your advertising ID in your phone&apos;s settings, usually under <B>Privacy › Ads</B> or <B>Google › Ads</B>.
@@ -227,33 +231,41 @@ export default function PresentlyPrivacyPage() {
                 <B>Ad personalisation.</B> You can manage how Google personalises ads at <Ext href="https://myadcenter.google.com/">My Ad Center</Ext>.
               </li>
               <li>
-                <B>No ads at all.</B> Just don&apos;t tap the video button. If a video doesn&apos;t load, a calm 15-second pause counts instead.
+                <B>No ads at all.</B> Just don&apos;t tap the video button. If a video for more time doesn&apos;t load, a calm 15-second pause counts instead.
               </li>
             </List>
           </Section>
 
           <Section id="not-collect">
             <P>
-              Presently does <B>not</B> ask for or collect your name, email address, phone number, contacts, photos, precise location, camera, microphone or health data. It can&apos;t see your messages, what other apps show or what you type. It has no account, no analytics and no crash reporting of its own.
+              Presently does <B>not</B> ask for or collect your name, email address, phone number, contacts, photos, precise location or health data. It can&apos;t see your messages, what other apps show or what you type in them. It has no account, no analytics and no crash reporting of its own.
+            </P>
+            <P>
+              The camera and the microphone are used only if you turn on a focus time-lapse or speak into the journal. We never receive the pictures, the sound or the words.
             </P>
           </Section>
 
           <Section id="permissions">
+            <P>These are Android&apos;s. The iPhone&apos;s are in <a href="#iphone" style={{ color: accent }}>Presently for iPhone</a>.</P>
             <List>
               <li><B>Usage Access</B> — to measure time in the apps you selected. Without it, Presently can&apos;t track anything.</li>
-              <li><B>Display over other apps</B> — to open Presently&apos;s own screen when a session&apos;s time runs out, and to show a small timer while a PIN extension you started runs. It never reads or changes what other apps show.</li>
-              <li><B>Alarms and reminders</B> (optional) — to check at the exact moment a session could run out, and for the &quot;Plan tomorrow&quot; reminder.</li>
-              <li><B>Notifications</B> — for the &quot;Plan tomorrow&quot; reminder, a note when a session&apos;s time is up, and the quiet notification Android requires while Presently is checking a session or a PIN extension is running.</li>
-              <li><B>Running in the background</B> — the battery setting and, on some phones, the maker&apos;s autostart and background settings, so Android doesn&apos;t stop Presently before it can step in.</li>
+              <li><B>Display over other apps</B> — to open Presently&apos;s own screen when a session&apos;s time runs out or you open a closed app during a focus, and to show a small timer while a PIN extension you started runs. It never reads or changes what other apps show.</li>
+              <li><B>Alarms and reminders</B> (optional) — to check at the exact moment a session could run out.</li>
+              <li><B>Notifications</B> — a note when a session&apos;s time is up, and the quiet notification Android requires while Presently is checking a session, or a PIN extension or a focus is running.</li>
+              <li><B>Camera</B> (optional) — for a focus time-lapse, only while the focus screen is open.</li>
+              <li><B>Microphone</B> (optional) — for speaking into the journal, only while you speak. No recording is kept.</li>
+              <li><B>Do Not Disturb access</B> (optional) — to quiet your phone while a focus runs.</li>
+              <li><B>Running in the background</B> — the battery setting and, on some phones, the maker&apos;s autostart and background settings, so Android doesn&apos;t stop Presently before it can step in, and so a focus sound can play with the screen off.</li>
               <li><B>Starting at boot</B> — to set its alarms again after your phone restarts.</li>
               <li><B>Internet and network state</B> — only for the AdMob videos.</li>
               <li><B>Advertising ID</B> — added by the Google Mobile Ads SDK and used for the videos.</li>
             </List>
+            <P>Older Android versions that still have Tasks also use alarms and notifications for the &quot;Plan tomorrow&quot; reminder.</P>
           </Section>
 
           <Section id="iphone">
             <P>
-              Presently does the same on iPhone, with Apple&apos;s own tools. The rest of this policy applies there too, apart from what it says about Android itself and the differences below.
+              Presently does the same on iPhone, with Apple&apos;s own tools. The rest of this policy applies there too, apart from what it says about Android itself and the differences below. There are no Tasks on iPhone.
             </P>
             <H3>The apps you choose</H3>
             <P>
@@ -261,7 +273,14 @@ export default function PresentlyPrivacyPage() {
             </P>
             <H3>Screen time</H3>
             <P>
-              With your permission, Apple&apos;s Screen Time tells Presently when your chosen apps reach each minute of a session, and Presently adds those minutes up. Apple doesn&apos;t tell Presently which of them you used, or anything you do in them. When a session&apos;s time is up, Presently asks iOS to cover the chosen apps.
+              With your permission, Apple&apos;s Screen Time tells Presently when your chosen apps reach each minute of a session, and Presently adds those minutes up. When a session&apos;s time is up, Presently asks iOS to cover the chosen apps.
+            </P>
+            <P>
+              Stats can show the five of them you used most. Apple lets a closed-off part of Presently draw that list on your screen; it can&apos;t save it or send it anywhere. Presently never sees anything you do in your apps.
+            </P>
+            <H3>Focus and the journal</H3>
+            <P>
+              The journal&apos;s text stays on your iPhone, and so do time-lapses. The camera is used only if you turn the time-lapse on, and only while the focus screen is open. The microphone is used only while you speak into the journal, and no recording is kept. Your iPhone turns speech into text itself where it can. If it can&apos;t, Apple&apos;s speech service does, and the journal tells you so. A focus covers your other apps until it ends.
             </P>
             <H3>Your PIN</H3>
             <P>
@@ -269,7 +288,7 @@ export default function PresentlyPrivacyPage() {
             </P>
             <H3>Backups and exports</H3>
             <P>
-              Presently marks its data to stay out of iCloud and computer backups, so it isn&apos;t copied to a new iPhone. To move it, use <B>Settings › Your data › Export my data</B>. The file has your sessions, tasks, history and settings, and not your PIN or your chosen apps.
+              Presently marks its data to stay out of iCloud and computer backups, so it isn&apos;t copied to a new iPhone. To move it, use <B>Settings › Your data › Export my data</B>. The file has your sessions, history, journal and settings, and not your PIN, your chosen apps, your time-lapses or your unlocked companions.
             </P>
             <H3>The optional videos</H3>
             <P>
@@ -281,21 +300,23 @@ export default function PresentlyPrivacyPage() {
             <H3>Permissions</H3>
             <List>
               <li><B>Screen Time</B> — needed, to measure and cover your chosen apps.</li>
-              <li><B>Notifications</B> (optional) — for the &quot;Plan tomorrow&quot; reminder, a way to your options from a covered app, and the end of an extension.</li>
+              <li><B>Notifications</B> (optional) — a way to your options from a covered app, and the end of an extension or a focus.</li>
+              <li><B>Camera</B> (optional) — for a focus time-lapse.</li>
+              <li><B>Microphone and speech recognition</B> (optional) — for speaking into the journal.</li>
             </List>
-            <P>The timer on the Lock Screen and in the Dynamic Island shows only while a PIN extension runs.</P>
+            <P>The timer on the Lock Screen and in the Dynamic Island shows only while a PIN extension or video time runs.</P>
           </Section>
 
           <Section id="sharing">
             <P>
-              We don&apos;t sell your data, and we don&apos;t have it to share: it stays on your phone. The only information that leaves the app is what Google AdMob collects to supply the optional videos, described above. If you export your data, you decide where that file goes.
+              We don&apos;t sell your data, and we don&apos;t have it to share: it stays on your phone. The only information that leaves the app is what Google AdMob collects to supply the optional videos, described above, with one exception: if you speak into the journal and your phone can&apos;t turn speech into text itself, its speech service (Apple&apos;s on iPhone) gets the sound to do it. If you export your data or share a time-lapse, you decide where it goes.
             </P>
           </Section>
 
           <Section id="deletion">
             <P>Your data stays on your phone until you delete it. You stay in control:</P>
             <List>
-              <li><B>Settings › Your data › Delete all data</B> permanently removes everything Presently keeps on the phone — your history, tasks, sessions, selected apps, PIN and settings. It can&apos;t be undone, so you&apos;re offered an export first.</li>
+              <li><B>Settings › Your data › Delete all data</B> permanently removes everything Presently keeps on the phone — your history, journal, time-lapses, tasks, sessions, selected apps, PIN and settings. It can&apos;t be undone, so you&apos;re offered an export first.</li>
               <li><B>Resetting a forgotten PIN</B> erases all of Presently&apos;s data on the phone too. There&apos;s no other way to recover a PIN.</li>
               <li><B>Uninstalling Presently</B> deletes all of its data from the phone.</li>
               <li><B>Exported files</B> are yours. Delete them wherever you saved or shared them.</li>
