@@ -151,7 +151,7 @@ export default function PresentlyPrivacyPage() {
             <List>
               <li>Presently works entirely on your phone. There&apos;s no account, no login and no cloud.</li>
               <li>Your selected apps, screen time, sessions, focus times, journal, scores and PIN stay on your phone. Presently never sends them to us or to advertisers.</li>
-              <li>Presently uses the internet for one thing: <B>Google AdMob</B>, which supplies the short videos you can choose to watch, for more time or to unlock an animal companion for a week. AdMob collects some device information to do that, under Google&apos;s policies.</li>
+              <li>Presently uses the internet for two things: on iPhone, asking the App Store whether a newer version of Presently is out, which sends nothing about you; and <B>Google AdMob</B>, which supplies the short videos you can choose to watch, for more time or to unlock an animal companion for a week. AdMob collects some device information to do that, under Google&apos;s policies.</li>
               <li>The camera and the microphone are optional: for a time-lapse of a focus, and for speaking into the journal. If your phone can&apos;t turn speech into text itself, its own speech service does it and may use the internet.</li>
               <li>Presently has no analytics or crash reporting of its own, and we don&apos;t sell or share your data.</li>
               <li>You can export or delete everything from Settings, and uninstalling Presently removes it all.</li>
