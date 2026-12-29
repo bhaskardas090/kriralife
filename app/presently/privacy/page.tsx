@@ -178,6 +178,9 @@ export default function PresentlyPrivacyPage() {
             <P>
               When a session is close to running out, Presently checks which app is on screen every couple of seconds so it can step in on time. That check happens on the phone and isn&apos;t saved.
             </P>
+            <P>
+              To suggest an app you may want to limit, Presently also looks at which apps you used most today. This happens only on your phone, and the times of apps you haven&apos;t chosen are never saved.
+            </P>
             <H3>What you set up and do in the app</H3>
             <List>
               <li><B>Sessions</B> — your Morning, Afternoon and Evening allowances and which sessions are on.</li>
