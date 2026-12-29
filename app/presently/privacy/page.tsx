@@ -12,7 +12,7 @@ import { CONTACT_EMAIL, ROUTES, SITE_NAME, WEBSITE_REF, absoluteUrl } from "@/li
 // ads package, DataBackup.kt and shared/rules.md; for the "iphone" section ios/ and release/ios/app-privacy.md). This is
 // the policy URL for the Google Play and App Store listings. When the app starts sending or keeping something new, update this page and LAST_UPDATED
 // before shipping that version.
-const LAST_UPDATED = { iso: "2026-12-28", label: "December 28, 2026" };
+const LAST_UPDATED = { iso: "2026-12-29", label: "December 29, 2026" };
 
 const title = "Presently Privacy Policy";
 const description =
@@ -300,7 +300,7 @@ export default function PresentlyPrivacyPage() {
             <H3>Permissions</H3>
             <List>
               <li><B>Screen Time</B> — needed, to measure and cover your chosen apps.</li>
-              <li><B>Notifications</B> (optional) — a way to your options from a covered app, and the end of an extension or a focus.</li>
+              <li><B>Notifications</B> — a way to your options from a covered app, and the end of an extension or a focus.</li>
               <li><B>Camera</B> (optional) — for a focus time-lapse.</li>
               <li><B>Microphone and speech recognition</B> (optional) — for speaking into the journal.</li>
             </List>
